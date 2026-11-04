@@ -1,0 +1,959 @@
+/* --------------------------------
+   Blog UNESR - Núcleo Palo Verde
+   Portal Informativo Estudiantil
+   -------------------------------- */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f2f5f8;
+  color: #2b333e;
+  line-height: 1.55;
+}
+
+a {
+  color: #123b70;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* === HEADER === */
+.header {
+  background-color: #123b70;
+  color: #ffffff;
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo-img {
+  height: 46px;
+  width: auto;
+  object-fit: contain;
+  background: #ffffff;
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+
+.header h1 {
+  font-size: 1.25rem;
+  font-weight: bold;
+  letter-spacing: 0.2px;
+}
+
+.header p {
+  font-size: 0.82rem;
+  color: #b5d1f0;
+}
+
+/* === BANNER HERO CON FRASES Y RETRATO SIN FONDO === */
+.banner-hero {
+  background-color: #081a33;
+  width: 100%;
+  border-bottom: 3px solid #123b70;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px 22px;
+}
+
+.banner-hero__contenedor {
+  width: 100%;
+  max-width: 1080px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+/* Lado izquierdo: Frases célebres */
+.banner-hero__frases {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.banner-hero__etiqueta {
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #f0a500;
+  display: block;
+}
+
+.banner-hero__lista-frases {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.banner-hero__lista-frases li {
+  background: rgba(18, 59, 112, 0.4);
+  border-left: 3px solid #f0a500;
+  padding: 6px 12px;
+  border-radius: 0 4px 4px 0;
+}
+
+.banner-hero__lista-frases p {
+  color: #eaf1fa;
+  font-size: 0.87rem;
+  font-style: italic;
+  line-height: 1.35;
+  margin: 0;
+}
+
+/* Lado derecho: Retrato de Simón Rodríguez sin fondo */
+.banner-hero__figura {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 290px;
+}
+
+.banner-hero__cutout {
+  height: 265px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.65));
+}
+
+.banner-hero__pie-figura {
+  font-size: 0.74rem;
+  color: #9cb9dc;
+  margin-top: 6px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* === NAVEGACIÓN === */
+.navbar {
+  background-color: #194f8d;
+  padding: 0 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.navbar a {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 11px 15px;
+  display: block;
+  border-bottom: 3px solid transparent;
+  transition: 0.15s ease;
+}
+
+.navbar a:hover,
+.navbar a.activo {
+  color: #ffffff;
+  border-bottom-color: #f0a500;
+  background-color: rgba(255, 255, 255, 0.08);
+  text-decoration: none;
+}
+
+/* === CONTENEDOR PRINCIPAL === */
+.contenedor {
+  max-width: 1080px;
+  margin: 22px auto;
+  padding: 0 16px;
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.col-principal {
+  flex: 1;
+  min-width: 0;
+}
+
+.sidebar {
+  width: 290px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* === MODULOS DE CONTENIDO === */
+.seccion-modulo {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modulo-titulo {
+  font-size: 1.3rem;
+  color: #123b70;
+  margin-bottom: 2px;
+}
+
+.modulo-desc {
+  font-size: 0.88rem;
+  color: #667280;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #d8e2ec;
+}
+
+/* === DROPDOWNS POR PISO (ACORDEÓN EXCLUSIVO) === */
+.lista-niveles {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dropdown-nivel {
+  background: #ffffff;
+  border: 1px solid #d5dfeb;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.dropdown-nivel summary {
+  padding: 13px 18px;
+  font-size: 0.94rem;
+  font-weight: bold;
+  color: #123b70;
+  background-color: #ffffff;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s;
+}
+
+.dropdown-nivel summary:hover {
+  background-color: #f5f8fc;
+}
+
+.dropdown-nivel[open] summary {
+  background-color: #eaf2fb;
+  border-bottom: 1px solid #d5dfeb;
+}
+
+.dropdown-nivel__contenido {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: #fafcff;
+}
+
+.nivel-item {
+  font-size: 0.87rem;
+  line-height: 1.5;
+  color: #3b4654;
+}
+
+.nivel-item strong {
+  color: #123b70;
+}
+
+/* === ESTRUCTURA MEJORADA DE OFICINAS === */
+.oficinas-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.oficina-bloque {
+  background: #ffffff;
+  border: 1px solid #d5dfeb;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.oficina-bloque__cabecera {
+  background: #f7fafe;
+  padding: 12px 18px;
+  border-bottom: 1px solid #e4edf5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.oficina-bloque__cabecera h3 {
+  font-size: 1.05rem;
+  color: #123b70;
+  margin: 0;
+}
+
+.badge-horario {
+  background: #123b70;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.oficina-bloque__cuerpo {
+  padding: 16px 18px;
+}
+
+.oficina-descripcion-texto {
+  font-size: 0.88rem;
+  color: #4a5563;
+  line-height: 1.5;
+}
+
+.cronograma-dias {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.dia-item {
+  background: #f8fbfe;
+  border: 1px solid #e2ecf5;
+  border-radius: 4px;
+  padding: 10px 12px;
+}
+
+.dia-item__nombre {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #194f8d;
+  margin-bottom: 4px;
+}
+
+.dia-item__detalle {
+  font-size: 0.84rem;
+  color: #4a5563;
+  line-height: 1.4;
+}
+
+/* === CARTELERA COMPACTA (ELEMENTOS CHICOS) === */
+.articulos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.articulo-card {
+  background: #ffffff;
+  border: 1px solid #d5dfeb;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.articulo-card:hover {
+  border-color: #194f8d;
+  box-shadow: 0 2px 8px rgba(18, 59, 112, 0.1);
+}
+
+.articulo-card__img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  display: block;
+}
+
+.articulo-card__cuerpo {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.articulo-card__fecha {
+  font-size: 0.74rem;
+  color: #7b8896;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.articulo-card h2 {
+  font-size: 0.96rem;
+  color: #123b70;
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.articulo-card p {
+  font-size: 0.83rem;
+  color: #4a5563;
+  line-height: 1.45;
+  margin-bottom: 8px;
+  flex: 1;
+}
+
+.articulo-card__enlace {
+  font-size: 0.78rem;
+  color: #194f8d;
+  font-weight: bold;
+}
+
+/* Detalle de aviso */
+.panel-detalle {
+  background: #ffffff;
+  border: 1px solid #d5dfeb;
+  border-radius: 4px;
+  padding: 22px;
+}
+
+.detalle-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.btn-volver {
+  background: #eaf2fb;
+  border: 1px solid #bad2eb;
+  color: #123b70;
+  font-size: 0.84rem;
+  font-weight: bold;
+  padding: 7px 14px;
+  border-radius: 3px;
+  cursor: pointer;
+  margin-bottom: 16px;
+  display: inline-block;
+}
+
+.btn-volver:hover {
+  background: #dceaf7;
+}
+
+.detalle-titulo {
+  font-size: 1.35rem;
+  color: #123b70;
+  margin-bottom: 6px;
+}
+
+.detalle-meta {
+  font-size: 0.8rem;
+  color: #7b8896;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eef2f7;
+}
+
+.detalle-cuerpo p {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: #333f4d;
+  margin-bottom: 14px;
+}
+
+/* Preguntas frecuentes (FAQ) */
+.faq-item {
+  background: #ffffff;
+  border: 1px solid #d5dfeb;
+  border-radius: 4px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.faq-item summary {
+  padding: 12px 16px;
+  font-size: 0.92rem;
+  font-weight: bold;
+  color: #123b70;
+  cursor: pointer;
+  background: #ffffff;
+}
+
+.faq-item summary:hover {
+  background: #f7fafe;
+}
+
+.faq-item__respuesta {
+  padding: 0 16px 14px;
+  font-size: 0.88rem;
+  color: #4a5563;
+  line-height: 1.55;
+}
+
+/* === SIDEBAR BOXES === */
+.sidebar-box {
+  background: #ffffff;
+  border: 1px solid #d5dfeb;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.sidebar-box .box-titulo {
+  background: #194f8d;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: bold;
+  padding: 9px 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.sidebar-box .box-cuerpo {
+  padding: 12px 14px;
+}
+
+.sobre-texto {
+  font-size: 0.86rem;
+  color: #4a5563;
+  line-height: 1.5;
+}
+
+.lista-puntos {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.lista-puntos li a {
+  display: block;
+  padding: 7px 9px;
+  border-radius: 3px;
+  font-size: 0.86rem;
+  color: #2b3a4a;
+  transition: background 0.12s;
+}
+
+.lista-puntos li a:hover {
+  background: #eaf2fb;
+  text-decoration: none;
+  color: #123b70;
+}
+
+.lista-puntos li a.activo {
+  background: #123b70;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+/* Canales oficiales en sidebar */
+.lista-canales {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.lista-canales li {
+  font-size: 0.82rem;
+  color: #4a5563;
+  line-height: 1.4;
+}
+
+.lista-canales strong {
+  display: block;
+  color: #123b70;
+}
+
+/* === SECCIÓN PROFESORES ACTIVOS === */
+.carreras-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.carrera-card {
+  background: #ffffff;
+  border: 1px solid #d5dfeb;
+  border-radius: 6px;
+  padding: 16px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.carrera-card:hover {
+  transform: translateY(-2px);
+  border-color: #123b70;
+  box-shadow: 0 4px 12px rgba(18, 59, 112, 0.12);
+}
+
+.carrera-card__badge {
+  background: #eaf2fb;
+  color: #123b70;
+  font-size: 0.72rem;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 3px;
+  display: inline-block;
+  margin-bottom: 8px;
+  align-self: flex-start;
+}
+
+.carrera-card__titulo {
+  font-size: 1.05rem;
+  color: #123b70;
+  font-weight: bold;
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.carrera-card__desc {
+  font-size: 0.83rem;
+  color: #5a6878;
+  margin-bottom: 14px;
+  line-height: 1.4;
+  flex-grow: 1;
+}
+
+.carrera-card__pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #edf2f7;
+  padding-top: 10px;
+  font-size: 0.8rem;
+}
+
+.carrera-card__prof-count {
+  color: #4a5563;
+  font-size: 0.78rem;
+}
+
+.carrera-card__btn-enlace {
+  color: #123b70;
+  font-weight: bold;
+}
+
+/* Directorio de Profesores */
+.profesores-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.carrera-activo-titulo {
+  font-size: 1.12rem;
+  color: #123b70;
+  font-weight: bold;
+}
+
+.busqueda-profesor-wrap {
+  margin-bottom: 16px;
+}
+
+.input-busqueda-prof {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 0.92rem;
+  border: 1px solid #c8d7e6;
+  border-radius: 5px;
+  outline: none;
+  background: #ffffff;
+  color: #2b333e;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.input-busqueda-prof:focus {
+  border-color: #123b70;
+  box-shadow: 0 0 0 3px rgba(18, 59, 112, 0.12);
+}
+
+.profesores-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.profesor-card {
+  background: #ffffff;
+  border: 1px solid #d5dfeb;
+  border-radius: 6px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.15s;
+}
+
+.profesor-card:hover {
+  border-color: #123b70;
+}
+
+.profesor-card__cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.profesor-card__nombre {
+  font-size: 1.02rem;
+  color: #123b70;
+  font-weight: bold;
+}
+
+.badge-dias {
+  background: #eaf2fb;
+  color: #123b70;
+  font-size: 0.74rem;
+  font-weight: bold;
+  padding: 3px 8px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.profesor-cursos-label {
+  font-size: 0.76rem;
+  color: #64748b;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.profesor-tags-cursos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag-curso {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 3px;
+}
+
+.btn-ver-horarios {
+  background: #123b70;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.15s;
+  width: 100%;
+  text-align: center;
+}
+
+.btn-ver-horarios:hover {
+  background: #0d2c54;
+}
+
+.profesores-vacio {
+  grid-column: 1 / -1;
+  background: #ffffff;
+  border: 1px dashed #cbd5e1;
+  border-radius: 6px;
+  padding: 24px;
+  text-align: center;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+/* Modal de horarios */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(8, 26, 51, 0.72);
+  backdrop-filter: blur(3px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  padding: 16px;
+}
+
+.modal-card {
+  background: #ffffff;
+  border-radius: 8px;
+  max-width: 520px;
+  width: 100%;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+.modal-card__header {
+  background: #123b70;
+  color: #ffffff;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.modal-nombre {
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.modal-carrera {
+  font-size: 0.8rem;
+  color: #b5d1f0;
+  display: block;
+  margin-top: 2px;
+}
+
+.btn-cerrar-modal {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 1.6rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0 4px;
+}
+
+.modal-card__body {
+  padding: 18px;
+}
+
+.modal-asistencia {
+  background: #f0f5fb;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  color: #2b333e;
+  margin-bottom: 14px;
+  border-left: 3px solid #123b70;
+}
+
+.modal-subtitulo {
+  font-size: 0.9rem;
+  color: #123b70;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.modal-cursos-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.curso-detalle-fila {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.curso-detalle__titulo {
+  font-weight: bold;
+  color: #123b70;
+  font-size: 0.9rem;
+}
+
+.curso-detalle__info {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  color: #475569;
+}
+
+.curso-detalle__ambiente {
+  background: #e2e8f0;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* === FOOTER === */
+.footer {
+  background: #0d2c54;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+  padding: 18px 16px;
+  font-size: 0.8rem;
+  margin-top: 32px;
+}
+
+.footer span {
+  display: block;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.74rem;
+  margin-top: 4px;
+}
+
+/* === UTILITARIOS === */
+.oculto {
+  display: none !important;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 760px) {
+  .contenedor {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  .banner-hero {
+    padding: 14px 16px;
+  }
+
+  .banner-hero__contenedor {
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .banner-hero__figura {
+    width: 100%;
+  }
+
+  .banner-hero__cutout {
+    height: 210px;
+  }
+
+  .banner-hero__lista-frases p {
+    font-size: 0.82rem;
+  }
+
+  .oficina-bloque__cabecera {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

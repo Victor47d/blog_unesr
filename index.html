@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog UNESR - Núcleo Palo Verde (Prototipo)</title>
+  <meta name="description" content="Ejemplo de prototipo informativo para el Núcleo Palo Verde de la UNESR.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- ===== ENCABEZADO CON LOGO OFICIAL ===== -->
+  <header class="header">
+    <img src="logo_unesr.png" alt="Logo UNESR" class="logo-img">
+    <div>
+      <h1>UNESR - Núcleo Palo Verde</h1>
+      <p>Universidad Nacional Experimental Simón Rodríguez · Caracas</p>
+    </div>
+  </header>
+
+  <!-- ===== BANNER HERO CON FONDO AZUL, FRASES Y RETRATO SIN FONDO ===== -->
+  <div class="banner-hero">
+    <div class="banner-hero__contenedor">
+
+      <!-- Lado izquierdo: 4 frases célebres de Don Simón Rodríguez -->
+      <div class="banner-hero__frases">
+        <span class="banner-hero__etiqueta">Pensamiento Robinsoniano · UNESR</span>
+        <ul class="banner-hero__lista-frases">
+          <li>
+            <p>«O inventamos, o erramos.»</p>
+          </li>
+          <li>
+            <p>«Al que no sabe, cualquiera lo engaña. Al que no tiene, cualquiera lo compra.»</p>
+          </li>
+          <li>
+            <p>«Instruir no es educar; enseñen, y tendrán quien sepa; eduquen, y tendrán quien haga.»</p>
+          </li>
+          <li>
+            <p>«El título de maestro no debe darse sino al que sabe enseñar, esto es, al que enseña a aprender.»</p>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Lado derecho: Retrato de Simón Rodríguez sin fondo -->
+      <div class="banner-hero__figura">
+        <img class="banner-hero__cutout" src="simon_rodriguez_cutout.png" alt="Don Simón Rodríguez (1769 - 1854)">
+        <span class="banner-hero__pie-figura">Don Simón Rodríguez (1769 - 1854)</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== NAVEGACIÓN PRINCIPAL (SIN EMOJIS) ===== -->
+  <nav class="navbar" id="top-navbar">
+    <a href="#" class="activo" data-seccion="cartelera">Cartelera</a>
+    <a href="#" data-seccion="espacios">Espacios del Núcleo</a>
+    <a href="#" data-seccion="oficinas">Oficinas y Horarios</a>
+    <a href="#" data-seccion="profesores">Profesores Activos</a>
+    <a href="#" data-seccion="faq">Preguntas Frecuentes</a>
+  </nav>
+
+  <!-- ===== CONTENIDO Y BARRA LATERAL ===== -->
+  <div class="contenedor">
+
+    <!-- Columna principal -->
+    <main class="col-principal">
+
+      <!-- 1. CARTELERA INFORMATIVA (MUESTRA COMPACTA) -->
+      <section id="sec-cartelera" class="seccion-modulo">
+        <h2 class="modulo-titulo">Cartelera Informativa</h2>
+        <p class="modulo-desc">Demostración con elementos compactos de cómo se visualizan los comunicados del núcleo.
+        </p>
+
+        <!-- Rejilla compacta de avisos -->
+        <div id="lista-articulos" class="articulos-grid"></div>
+
+        <!-- Vista para leer el aviso completo -->
+        <div id="panel-detalle" class="oculto">
+          <div id="detalle-contenido"></div>
+        </div>
+      </section>
+
+      <!-- 2. ESPACIOS DEL NÚCLEO (EN CONSTRUCCIÓN) -->
+      <section id="sec-espacios" class="seccion-modulo oculto">
+        <h2 class="modulo-titulo">Espacios del Núcleo por Nivel</h2>
+        <p class="modulo-desc">Esquema preliminar de distribución de ambientes por nivel (en construcción).</p>
+
+        <div class="lista-niveles">
+
+          <!-- Planta Baja (PB) -->
+          <details class="dropdown-nivel" name="piso-acordeon" open>
+            <summary>Planta Baja (PB)</summary>
+            <div class="dropdown-nivel__contenido">
+              <div class="nivel-item">
+                <strong>Ambientes:</strong> Ambiente X, Ambiente Y, Ambiente Z.
+              </div>
+              <div class="nivel-item">
+                <strong>Zonas comunes:</strong> Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+              </div>
+            </div>
+          </details>
+
+          <!-- Piso 1 -->
+          <details class="dropdown-nivel" name="piso-acordeon">
+            <summary>Piso 1</summary>
+            <div class="dropdown-nivel__contenido">
+              <div class="nivel-item">
+                <strong>Ambientes:</strong> Ambiente X, Ambiente Y, Ambiente Z.
+              </div>
+              <div class="nivel-item">
+                <strong>Oficinas:</strong> Oficina X, Oficina Y.
+              </div>
+              <div class="nivel-item">
+                <strong>Zonas comunes:</strong> Lorem ipsum dolor sit amet.
+              </div>
+            </div>
+          </details>
+
+          <!-- Piso 2 -->
+          <details class="dropdown-nivel" name="piso-acordeon">
+            <summary>Piso 2</summary>
+            <div class="dropdown-nivel__contenido">
+              <div class="nivel-item">
+                <strong>Ambientes:</strong> Ambiente X, Ambiente Y, Ambiente Z.
+              </div>
+              <div class="nivel-item">
+                <strong>Oficinas:</strong> Oficina Z.
+              </div>
+              <div class="nivel-item">
+                <strong>Zonas comunes:</strong> Lorem ipsum dolor sit amet.
+              </div>
+            </div>
+          </details>
+
+          <!-- Piso 3 -->
+          <details class="dropdown-nivel" name="piso-acordeon">
+            <summary>Piso 3</summary>
+            <div class="dropdown-nivel__contenido">
+              <div class="nivel-item">
+                <strong>Ambientes:</strong> Ambiente X, Ambiente Y, Ambiente Z.
+              </div>
+              <div class="nivel-item">
+                <strong>Oficinas:</strong> Oficina X, Oficina Y.
+              </div>
+              <div class="nivel-item">
+                <strong>Zonas comunes:</strong> Lorem ipsum dolor sit amet.
+              </div>
+            </div>
+          </details>
+
+          <!-- Piso 4 -->
+          <details class="dropdown-nivel" name="piso-acordeon">
+            <summary>Piso 4</summary>
+            <div class="dropdown-nivel__contenido">
+              <div class="nivel-item">
+                <strong>Ambientes:</strong> Ambiente X, Ambiente Y, Ambiente Z.
+              </div>
+              <div class="nivel-item">
+                <strong>Oficinas:</strong> Oficina X, Oficina Z.
+              </div>
+              <div class="nivel-item">
+                <strong>Zonas comunes:</strong> Lorem ipsum dolor sit amet.
+              </div>
+            </div>
+          </details>
+
+          <!-- Terraza -->
+          <details class="dropdown-nivel" name="piso-acordeon">
+            <summary>Terraza</summary>
+            <div class="dropdown-nivel__contenido">
+              <div class="nivel-item">
+                <strong>Ambientes:</strong> Ambiente X, Ambiente Y.
+              </div>
+              <div class="nivel-item">
+                <strong>Zonas comunes:</strong> Lorem ipsum dolor sit amet.
+              </div>
+            </div>
+          </details>
+
+        </div>
+      </section>
+
+      <!-- 3. OFICINAS Y HORARIOS -->
+      <section id="sec-oficinas" class="seccion-modulo oculto">
+        <h2 class="modulo-titulo">Oficinas y Horarios de Atención</h2>
+        <p class="modulo-desc">Horarios oficiales de atención de las diferentes dependencias del núcleo.</p>
+
+        <div class="oficinas-lista">
+
+          <!-- 1. Control de Estudio -->
+          <article class="oficina-bloque">
+            <div class="oficina-bloque__cabecera">
+              <h3>Control de Estudio</h3>
+              <span class="badge-horario">Lunes a Jueves: 9:00 am - 12:30 pm / 1:30 pm - 4:00 pm</span>
+            </div>
+            <div class="oficina-bloque__cuerpo">
+              <p class="oficina-descripcion-texto">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.
+              </p>
+            </div>
+          </article>
+
+          <!-- 2. Servicio Comunitario -->
+          <article class="oficina-bloque">
+            <div class="oficina-bloque__cabecera">
+              <h3>Servicio Comunitario</h3>
+              <span class="badge-horario">Lunes a Sábado: 9:00 am - 4:00 pm</span>
+            </div>
+            <div class="oficina-bloque__cuerpo">
+              <p class="oficina-descripcion-texto">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris.
+              </p>
+            </div>
+          </article>
+
+          <!-- 3. Pasantías -->
+          <article class="oficina-bloque">
+            <div class="oficina-bloque__cabecera">
+              <h3>Pasantías</h3>
+              <span class="badge-horario">Lunes a Sábado: 9:00 am - 12:00 pm / 1:00 pm - 4:00 pm</span>
+            </div>
+            <div class="oficina-bloque__cuerpo">
+              <p class="oficina-descripcion-texto">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet.
+              </p>
+            </div>
+          </article>
+
+          <!-- 4. Administración -->
+          <article class="oficina-bloque">
+            <div class="oficina-bloque__cabecera">
+              <h3>Administración</h3>
+              <span class="badge-horario">Lunes a Viernes: 8:30 am - 12:00 pm / 1:30 pm - 3:30 pm</span>
+            </div>
+            <div class="oficina-bloque__cuerpo">
+              <p class="oficina-descripcion-texto">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 4. PROFESORES ACTIVOS POR CARRERA -->
+      <section id="sec-profesores" class="seccion-modulo oculto">
+        <h2 class="modulo-titulo">Profesores Activos por Carrera</h2>
+        <p class="modulo-desc">Selecciona una carrera para consultar los facilitadores activos, días de asistencia y los horarios de los cursos que imparten.</p>
+
+        <!-- Vista 1: Selector de Carreras -->
+        <div id="carreras-selector" class="carreras-grid"></div>
+
+        <!-- Vista 2: Directorio de Profesores de la Carrera -->
+        <div id="profesores-contenedor" class="oculto">
+          <div class="profesores-cabecera">
+            <button class="btn-volver" id="btn-volver-carreras">&larr; Volver a Carreras</button>
+            <h3 id="carrera-titulo-activo" class="carrera-activo-titulo"></h3>
+          </div>
+
+          <!-- Búsqueda en tiempo real por nombre de profesor -->
+          <div class="busqueda-profesor-wrap">
+            <input type="text" id="input-buscar-profesor" class="input-busqueda-prof" placeholder="Buscar profesor por nombre o apellido...">
+          </div>
+
+          <!-- Listado de profesores -->
+          <div id="lista-profesores" class="profesores-grid"></div>
+        </div>
+
+        <!-- Modal con detalle de cursos y horarios -->
+        <div id="modal-profesor" class="modal-overlay oculto">
+          <div class="modal-card">
+            <div class="modal-card__header">
+              <div>
+                <h3 id="modal-prof-nombre" class="modal-nombre"></h3>
+                <span id="modal-prof-carrera" class="modal-carrera"></span>
+              </div>
+              <button id="btn-cerrar-modal" class="btn-cerrar-modal" aria-label="Cerrar">&times;</button>
+            </div>
+            <div class="modal-card__body">
+              <div class="modal-asistencia">
+                <strong>Días de asistencia:</strong> <span id="modal-prof-dias"></span>
+              </div>
+              <h4 class="modal-subtitulo">Detalle de Cursos y Horarios:</h4>
+              <div id="modal-prof-cursos" class="modal-cursos-lista"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. PREGUNTAS FRECUENTES (FAQ) -->
+      <section id="sec-faq" class="seccion-modulo oculto">
+        <h2 class="modulo-titulo">Preguntas Frecuentes (FAQ)</h2>
+        <p class="modulo-desc">4 preguntas clave del levantamiento de información con respuestas de muestra en texto
+          Lorem Ipsum.</p>
+
+        <div id="contenedor-faq">
+          <!-- Inyectado por JavaScript -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ===== BARRA LATERAL (EJEMPLO DEL PROTOTIPO) ===== -->
+    <aside class="sidebar">
+
+      <!-- Sobre este prototipo -->
+      <div class="sidebar-box">
+        <div class="box-titulo">Sobre este prototipo</div>
+        <div class="box-cuerpo">
+          <p class="sobre-texto">
+            Ejemplo demostrativo del diseño y estructura para el futuro blog del <strong>Núcleo Palo Verde</strong>.
+            Muestra cómo se organizará la información para los participantes.
+          </p>
+        </div>
+      </div>
+
+      <!-- Puntos de Navegación -->
+      <div class="sidebar-box">
+        <div class="box-titulo">Puntos de Información</div>
+        <div class="box-cuerpo">
+          <ul class="lista-puntos" id="sidebar-puntos">
+            <li><a href="#" class="activo" data-seccion="cartelera">Cartelera</a></li>
+            <li><a href="#" data-seccion="espacios">Espacios del Núcleo</a></li>
+            <li><a href="#" data-seccion="oficinas">Oficinas y Horarios</a></li>
+            <li><a href="#" data-seccion="profesores">Profesores Activos</a></li>
+            <li><a href="#" data-seccion="faq">Preguntas Frecuentes</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Canales Oficiales -->
+      <div class="sidebar-box">
+        <div class="box-titulo">Canales Oficiales</div>
+        <div class="box-cuerpo">
+          <ul class="lista-canales">
+            <li>
+              <strong>Telegram Oficial</strong>
+              t.me/enlazate21
+            </li>
+            <li>
+              <strong>Instagram Núcleo</strong>
+              @pvenlazate21oficial
+            </li>
+            <li>
+              <strong>Servicio Comunitario</strong>
+              @serviciocomunitario.unesrpv
+            </li>
+            <li>
+              <strong>Enlace General</strong>
+              linktr.ee/UnesrNucleoCaracas
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- ===== PIE DE PÁGINA ===== -->
+  <footer class="footer">
+    UNESR - Universidad Nacional Experimental Simón Rodríguez · Núcleo Palo Verde
+    <span>Ejemplo de prototipo navegable · Plan de acción Semana 2</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

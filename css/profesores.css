@@ -1,0 +1,381 @@
+/* ==========================================================================
+   Blog UNESR - Núcleo Palo Verde
+   Sección: Profesores Activos, Directorio, Búsqueda y Modal de Horarios
+   ========================================================================== */
+
+/* === SELECTOR DE CARRERAS === */
+.carreras-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.carrera-card {
+  background: #ffffff;
+  border: 1px solid #d5dfeb;
+  border-radius: 6px;
+  padding: 16px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.carrera-card:hover {
+  transform: translateY(-2px);
+  border-color: #123b70;
+  box-shadow: 0 4px 12px rgba(18, 59, 112, 0.12);
+}
+
+.carrera-card__badge {
+  background: #eaf2fb;
+  color: #123b70;
+  font-size: 0.72rem;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 3px;
+  display: inline-block;
+  margin-bottom: 8px;
+  align-self: flex-start;
+}
+
+.carrera-card__titulo {
+  font-size: 1.05rem;
+  color: #123b70;
+  font-weight: bold;
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.carrera-card__desc {
+  font-size: 0.83rem;
+  color: #5a6878;
+  margin-bottom: 14px;
+  line-height: 1.4;
+  flex-grow: 1;
+}
+
+.carrera-card__pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #edf2f7;
+  padding-top: 10px;
+  font-size: 0.8rem;
+}
+
+.carrera-card__prof-count {
+  color: #4a5563;
+  font-size: 0.78rem;
+}
+
+.carrera-card__btn-enlace {
+  color: #123b70;
+  font-weight: bold;
+}
+
+/* === DIRECTORIO Y CABECERA DE PROFESORES === */
+.profesores-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.carrera-activo-titulo {
+  font-size: 1.12rem;
+  color: #123b70;
+  font-weight: bold;
+}
+
+.busqueda-profesor-wrap {
+  margin-bottom: 16px;
+}
+
+.input-busqueda-prof {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 0.92rem;
+  border: 1px solid #c8d7e6;
+  border-radius: 5px;
+  outline: none;
+  background: #ffffff;
+  color: #2b333e;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.input-busqueda-prof:focus {
+  border-color: #123b70;
+  box-shadow: 0 0 0 3px rgba(18, 59, 112, 0.12);
+}
+
+.profesores-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.profesor-card {
+  background: #ffffff;
+  border: 1px solid #d5dfeb;
+  border-radius: 6px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.15s;
+}
+
+.profesor-card:hover {
+  border-color: #123b70;
+}
+
+.profesor-card__cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.profesor-card__nombre {
+  font-size: 1.02rem;
+  color: #123b70;
+  font-weight: bold;
+}
+
+.badge-dias {
+  background: #eaf2fb;
+  color: #123b70;
+  font-size: 0.74rem;
+  font-weight: bold;
+  padding: 3px 8px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.profesor-cursos-label {
+  font-size: 0.76rem;
+  color: #64748b;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.profesor-tags-cursos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag-curso {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 3px;
+}
+
+.btn-ver-horarios {
+  background: #123b70;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.15s;
+  width: 100%;
+  text-align: center;
+}
+
+.btn-ver-horarios:hover {
+  background: #0d2c54;
+}
+
+.profesores-vacio {
+  grid-column: 1 / -1;
+  background: #ffffff;
+  border: 1px dashed #cbd5e1;
+  border-radius: 6px;
+  padding: 24px;
+  text-align: center;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+/* === MODAL DE HORARIOS DEL PROFESOR === */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(8, 26, 51, 0.72);
+  backdrop-filter: blur(3px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  padding: 16px;
+}
+
+.modal-card {
+  background: #ffffff;
+  border-radius: 8px;
+  max-width: 520px;
+  width: 100%;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+.modal-card__header {
+  background: #123b70;
+  color: #ffffff;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.modal-nombre {
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.modal-carrera {
+  font-size: 0.8rem;
+  color: #b5d1f0;
+  display: block;
+  margin-top: 2px;
+}
+
+.btn-cerrar-modal {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 1.6rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0 4px;
+}
+
+.modal-card__body {
+  padding: 18px;
+}
+
+.modal-asistencia {
+  background: #f0f5fb;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  color: #2b333e;
+  margin-bottom: 14px;
+  border-left: 3px solid #123b70;
+}
+
+.modal-subtitulo {
+  font-size: 0.9rem;
+  color: #123b70;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.modal-cursos-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.curso-detalle-fila {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.curso-detalle__titulo {
+  font-weight: bold;
+  color: #123b70;
+  font-size: 0.9rem;
+}
+
+.curso-detalle__info {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  color: #475569;
+}
+
+.curso-detalle__ambiente {
+  background: #e2e8f0;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* === RESPONSIVE PROFESORES (MÓVIL) === */
+@media (max-width: 600px) {
+  .carreras-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .profesores-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .profesores-cabecera {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .input-busqueda-prof {
+    font-size: 16px; /* Evita zoom automático en navegadores móviles */
+    padding: 11px 14px;
+  }
+
+  .modal-overlay {
+    padding: 12px;
+  }
+
+  .modal-card {
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .modal-card__body {
+    padding: 14px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .curso-detalle-fila {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 10px 12px;
+  }
+}
+

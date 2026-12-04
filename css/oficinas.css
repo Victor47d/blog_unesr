@@ -1,0 +1,728 @@
+/* ==========================================================================
+   Blog UNESR - Núcleo Palo Verde
+   Sección: Oficinas y Horarios de Atención
+   Patrón Maestro-Detalle unificado con Cartelera Informativa
+   ========================================================================== */
+
+/* === REJILLA MAESTRA DE OFICINAS === */
+.oficinas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.oficina-card {
+  background: #ffffff;
+  border: 1px solid #d5dfeb;
+  border-radius: 6px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+
+.oficina-card:hover {
+  border-color: #123b70;
+  box-shadow: 0 3px 8px rgba(18, 59, 112, 0.08);
+  transform: translateY(-1px);
+}
+
+.oficina-card__cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.oficina-card__nombre {
+  font-size: 1.02rem;
+  color: #123b70;
+  font-weight: bold;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.badge-piso {
+  background: #eaf2fb;
+  color: #123b70;
+  font-size: 0.74rem;
+  font-weight: bold;
+  padding: 3px 8px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.oficina-card__cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.oficina-card__horario-linea {
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: #334155;
+}
+
+.oficina-card__horario-label {
+  font-weight: bold;
+  color: #123b70;
+  margin-right: 4px;
+}
+
+.oficina-card__horario-valor {
+  color: #3b4654;
+}
+
+/* Botón posicionado a la derecha y sin subrayado */
+.oficina-card__footer {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  margin-top: 6px;
+}
+
+.btn-oficina-accion {
+  background: #eaf2fb;
+  border: 1px solid #bad2eb;
+  color: #123b70;
+  font-size: 0.78rem;
+  font-weight: bold;
+  padding: 6px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.15s ease;
+}
+
+.btn-oficina-accion:hover {
+  background: #123b70;
+  border-color: #123b70;
+  color: #ffffff;
+  text-decoration: none !important;
+}
+
+.oficina-card:hover .btn-oficina-accion {
+  background: #123b70;
+  border-color: #123b70;
+  color: #ffffff;
+  text-decoration: none !important;
+}
+
+/* === PANEL DE DETALLE DE LA OFICINA (ABARCA EL ESPACIO COMPLETO) === */
+.oficina-detalle-panel {
+  background: #ffffff;
+  border: 1px solid #d5dfeb;
+  border-radius: 4px;
+  padding: 22px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+}
+
+.oficina-detalle__cabecera {
+  border-bottom: 1px solid #eef3f8;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+}
+
+.oficina-detalle__titulo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.oficina-detalle__titulo {
+  font-size: 1.35rem;
+  color: #123b70;
+  font-weight: bold;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.badge-piso-grande {
+  background: #eaf2fb;
+  border: 1px solid #bad2eb;
+  color: #123b70;
+  font-size: 0.82rem;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.oficina-detalle__horario-caja {
+  background: #f4f8fc;
+  border: 1px solid #d4e3f2;
+  border-left: 4px solid #123b70;
+  border-radius: 4px;
+  padding: 10px 14px;
+}
+
+.horario-caja__label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #123b70;
+  margin-bottom: 2px;
+}
+
+.horario-caja__valor {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.oficina-detalle__cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Bloque de contacto */
+.oficina-contacto-bloque {
+  background: #f8fafc;
+  border: 1px solid #dbeafe;
+  border-left: 4px solid #194f8d;
+  border-radius: 4px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: #334155;
+}
+
+.contacto-item {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.contacto-item strong {
+  color: #123b70;
+}
+
+.contacto-item a {
+  color: #123b70;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+/* Secciones de contenido estructurado */
+.oficina-seccion-bloque {
+  background: #ffffff;
+  border: 1px solid #e5edf5;
+  border-radius: 4px;
+  padding: 14px 16px;
+}
+
+.oficina-seccion-titulo {
+  font-size: 0.92rem;
+  font-weight: bold;
+  color: #123b70;
+  margin: 0 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border-bottom: 1px solid #eef3f8;
+  padding-bottom: 6px;
+}
+
+/* Aviso oficial destacado (ej. Administración) */
+.oficina-aviso-destacado {
+  margin-bottom: 12px;
+}
+
+.aviso-etiqueta {
+  display: inline-block;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  border: 1px solid #fde68a;
+  margin-bottom: 6px;
+}
+
+.aviso-titulo {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #123b70;
+  margin: 4px 0 8px;
+  line-height: 1.35;
+}
+
+.aviso-comunicado {
+  font-size: 0.88rem;
+  color: #334155;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.oficina-subseccion-bloque {
+  margin: 12px 0 8px;
+}
+
+.oficina-subseccion-titulo {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* Cronograma de atención por día (filas horizontales limpias) */
+.oficina-cronograma-filas {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.oficina-cronograma-fila {
+  background: #f8fafc;
+  border: 1px solid #e2ecf5;
+  border-left: 4px solid #123b70;
+  border-radius: 4px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.cronograma-dia-badge {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #123b70;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  min-width: 145px;
+  flex-shrink: 0;
+}
+
+.cronograma-dia-desc {
+  font-size: 0.88rem;
+  color: #334155;
+  line-height: 1.5;
+  margin: 0;
+  flex: 1;
+}
+
+/* Lista ordenada con números estilizados */
+.oficina-lista-pasos {
+  list-style: none;
+  counter-reset: paso-cnt;
+  padding: 0;
+  margin: 6px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.oficina-lista-pasos > li {
+  counter-increment: paso-cnt;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.oficina-lista-pasos > li::before {
+  content: counter(paso-cnt);
+  background: #123b70;
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: bold;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.paso-contenido {
+  flex: 1;
+}
+
+/* Sublista con checks en pasos */
+.oficina-sublista-checks {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.oficina-sublista-checks li {
+  counter-increment: none;
+  font-size: 0.84rem;
+  color: #475569;
+  line-height: 1.45;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.oficina-sublista-checks li::before {
+  content: "✓";
+  color: #123b70;
+  font-weight: bold;
+  font-size: 0.88rem;
+  flex-shrink: 0;
+}
+
+/* Casos especiales (Por reconocimiento / Si eres TSU) */
+.oficina-especiales-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.oficina-caso-card {
+  background: #f8fafc;
+  border: 1px solid #dbeafe;
+  border-top: 3px solid #123b70;
+  border-radius: 4px;
+  padding: 14px 16px;
+}
+
+.caso-card__titulo {
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: #123b70;
+  margin: 0 0 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.caso-card__norma {
+  font-size: 0.8rem;
+  font-style: italic;
+  color: #64748b;
+  margin: 0 0 10px;
+  line-height: 1.45;
+}
+
+/* Lista de viñetas institucionales */
+.oficina-lista-viñetas {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.oficina-lista-viñetas li {
+  font-size: 0.88rem;
+  color: #334155;
+  line-height: 1.5;
+  position: relative;
+  padding-left: 14px;
+}
+
+.oficina-lista-viñetas li::before {
+  content: "•";
+  color: #123b70;
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+}
+
+/* Tablas estructuradas oficiales (Postgrado) */
+.tabla-responsive-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 10px 0 16px;
+  border: 1px solid #e2ecf5;
+  border-radius: 4px;
+  background: #ffffff;
+}
+
+.tabla-oficina {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  text-align: left;
+  min-width: 520px;
+}
+
+.tabla-oficina thead {
+  background: #f1f5f9;
+  border-bottom: 2px solid #cbd5e1;
+}
+
+.tabla-oficina th {
+  padding: 10px 14px;
+  font-size: 0.80rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #123b70;
+  white-space: nowrap;
+}
+
+.tabla-oficina td {
+  padding: 9px 14px;
+  border-bottom: 1px solid #edf2f7;
+  color: #334155;
+  line-height: 1.45;
+  vertical-align: middle;
+}
+
+.tabla-oficina tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.tabla-oficina tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tabla-oficina tbody tr:hover {
+  background: #f0f7ff;
+}
+
+/* Columnas de la tabla de conceptos y aranceles */
+.th-concepto, .td-concepto {
+  width: 28%;
+}
+
+.th-monto, .td-monto {
+  width: 18%;
+  color: #123b70;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.th-aplicacion, .td-aplicacion {
+  width: 54%;
+  color: #475569;
+}
+
+/* Tabla de totales por cohorte y programa */
+.tabla-totales {
+  min-width: 600px;
+}
+
+.th-programa, .td-programa {
+  width: 44%;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.tabla-oficina .text-center {
+  text-align: center;
+}
+
+.monto-activo {
+  font-weight: 700;
+  color: #123b70;
+  background-color: #f0f7ff;
+}
+
+.monto-vacio {
+  color: #94a3b8;
+}
+
+/* Catálogo por categorías de aranceles (Administración) */
+.arancel-nota-previa {
+  font-size: 0.85rem;
+  color: #475569;
+  margin: 0 0 10px;
+  line-height: 1.45;
+}
+
+.aranceles-acordeon-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.arancel-grupo {
+  border: 1px solid #dbeafe;
+  border-radius: 4px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.arancel-grupo__titulo {
+  padding: 10px 14px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #123b70;
+  background: #f8fafc;
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-color 0.15s ease;
+}
+
+.arancel-grupo__titulo:hover {
+  background: #eef5fc;
+}
+
+.arancel-grupo[open] .arancel-grupo__titulo {
+  background: #eaf2fb;
+  border-bottom: 1px solid #dbeafe;
+}
+
+.arancel-grupo__conteo {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.arancel-grupo__cuerpo {
+  padding: 10px 14px;
+}
+
+/* Alertas de información y pagos */
+.oficina-alerta-info {
+  background: #f4f8fc;
+  border: 1px solid #d4e3f2;
+  border-left: 4px solid #123b70;
+  border-radius: 4px;
+  padding: 10px 12px;
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.oficina-alerta-pago {
+  background: #fefce8;
+  border: 1px solid #fef08a;
+  border-left: 4px solid #f0a500;
+  border-radius: 4px;
+  padding: 12px 14px;
+}
+
+.alerta-pago__titulo {
+  font-size: 0.82rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #854d0e;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.alerta-pago__cuenta {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0 0 4px;
+}
+
+.alerta-pago__nota {
+  font-size: 0.82rem;
+  color: #713f12;
+  margin: 0;
+}
+
+/* Enlace directo a SGA (alineado a la derecha) */
+.oficina-enlace-sistema {
+  display: flex;
+  justify-content: flex-end;
+  margin: 12px 0 4px;
+}
+
+.btn-enlace-externo {
+  display: inline-block;
+  background: #123b70;
+  color: #ffffff;
+  padding: 7px 14px;
+  border-radius: 4px;
+  font-size: 0.82rem;
+  font-weight: bold;
+  text-decoration: none !important;
+  transition: background-color 0.15s ease;
+}
+
+.btn-enlace-externo:hover {
+  background: #0d2c54;
+  color: #ffffff;
+  text-decoration: none !important;
+}
+
+@media (max-width: 600px) {
+  .oficinas-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .btn-oficina-accion {
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  .oficina-card__horario-linea {
+    font-size: 0.84rem;
+  }
+
+  .oficina-detalle-panel {
+    padding: 16px;
+  }
+
+  .oficina-detalle__cabecera {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .oficina-detalle__horario-caja {
+    width: 100%;
+  }
+
+  .oficina-detalle__titulo {
+    font-size: 1.18rem;
+  }
+
+  .oficina-cronograma-fila {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 10px 12px;
+  }
+
+  .cronograma-dia-badge {
+    min-width: auto;
+  }
+
+  .oficina-enlace-sistema {
+    justify-content: stretch;
+  }
+
+  .btn-enlace-externo {
+    width: 100%;
+    text-align: center;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

@@ -13,7 +13,7 @@ const DATOS_INICIO = {
 
   resumen: {
     titulo: 'Núcleo Palo Verde · UNESR',
-    descripcion: 'Selecciona una pestaña para conocer la universidad, nuestra sede o el uso de esta plataforma.'
+    descripcion: 'Selecciona una pestaña para conocer la universidad, nuestro núcleo o el uso de esta plataforma.'
   },
 
   pestanas: [

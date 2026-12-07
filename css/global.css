@@ -35,20 +35,16 @@ a:hover {
   text-decoration: underline;
 }
 
-/* === ENCABEZADO INSTITUCIONAL ADHESIVO (STICKY) === */
+/* === ENCABEZADO INSTITUCIONAL (ESTÁTICO, SIN SEGUIMIENTO) === */
 .header {
-  position: -webkit-sticky;
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  position: relative;
   background-color: #123b70;
   color: #ffffff;
-  padding: 12px 20px;
+  padding: 13px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
-  transition: box-shadow 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
 }
 
 .header__brand {
@@ -60,6 +56,29 @@ a:hover {
 
 .header__titulos {
   min-width: 0;
+}
+
+.header__fila-titulo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.header__servicio {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 11px;
+  background-color: rgba(240, 165, 0, 0.2);
+  border: 1px solid rgba(240, 165, 0, 0.78);
+  border-radius: 4px;
+  color: #ffd166;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  line-height: 1.35;
+  white-space: nowrap;
 }
 
 .logo-img {
@@ -83,35 +102,59 @@ a:hover {
   font-size: 0.82rem;
   color: #b5d1f0;
   line-height: 1.3;
+  margin-top: 2px;
+}
+
+/* === BARRA MÓVIL ADHESIVA DEBAJO DEL HEADER === */
+.barra-menu-movil {
+  display: none;
+  background-color: #194f8d;
+  border-bottom: 2px solid #f0a500;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.btn-menu-hamburguesa--flotante {
+  display: none;
 }
 
 /* === BOTÓN MENÚ HAMBURGUESA (MÓVIL) === */
 .btn-menu-hamburguesa {
-  display: none;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 4px;
-  width: 42px;
-  height: 42px;
-  cursor: pointer;
-  padding: 9px 8px;
-  flex-direction: column;
-  justify-content: space-between;
+  display: inline-flex;
   align-items: center;
-  transition: background-color 0.18s ease, border-color 0.18s ease;
+  justify-content: center;
+  gap: 9px;
+  background: rgba(8, 26, 51, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 5px;
+  height: 42px;
+  padding: 0 14px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
   flex-shrink: 0;
 }
 
 .btn-menu-hamburguesa:hover,
 .btn-menu-hamburguesa:focus-visible {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(8, 26, 51, 0.78);
   border-color: #f0a500;
   outline: none;
 }
 
+.hamburguesa-icono {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 22px;
+  height: 16px;
+}
+
 .hamburguesa-linea {
   display: block;
-  width: 22px;
+  width: 100%;
   height: 2px;
   background-color: #ffffff;
   border-radius: 2px;
@@ -119,7 +162,7 @@ a:hover {
 }
 
 .btn-menu-hamburguesa.activo .hamburguesa-linea:nth-child(1) {
-  transform: translateY(8px) rotate(45deg);
+  transform: translateY(7px) rotate(45deg);
 }
 
 .btn-menu-hamburguesa.activo .hamburguesa-linea:nth-child(2) {
@@ -127,7 +170,7 @@ a:hover {
 }
 
 .btn-menu-hamburguesa.activo .hamburguesa-linea:nth-child(3) {
-  transform: translateY(-8px) rotate(-45deg);
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 /* === BANNER HERO CON FRASES Y RETRATO === */
@@ -218,7 +261,7 @@ a:hover {
 .navbar {
   position: -webkit-sticky;
   position: sticky;
-  top: var(--header-height, 60px);
+  top: 0;
   z-index: 95;
   background-color: #194f8d;
   padding: 0 16px;
@@ -348,6 +391,25 @@ a:hover {
   font-size: 0.86rem;
   color: #4a5563;
   line-height: 1.5;
+}
+
+.sobre-enlace-proyecto {
+  display: block;
+  margin-top: 10px;
+  padding: 8px 10px;
+  background: #eaf2fb;
+  border: 1px solid #c4d9ef;
+  border-left: 3px solid #f0a500;
+  border-radius: 4px;
+  color: #123b70;
+  font-size: 0.81rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.sobre-enlace-proyecto:hover {
+  background: #dceaf7;
+  text-decoration: underline;
 }
 
 .sidebar-docentes-grid {
@@ -499,30 +561,76 @@ a:hover {
 
 /* === RESPONSIVE (TABLETS Y TELÉFONOS) === */
 @media (max-width: 768px) {
-  .btn-menu-hamburguesa {
+  .barra-menu-movil {
     display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 7px 14px;
   }
 
   .navbar {
     position: fixed;
-    top: var(--header-height, 58px);
+    top: var(--menu-top, 58px);
     left: 0;
     width: 100%;
     z-index: 99;
     max-height: 0;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
+    overflow: hidden;
+    visibility: hidden;
+    pointer-events: none;
     flex-direction: column;
     padding: 0;
     background-color: #0d2c54;
-    border-bottom: 3px solid #f0a500;
+    border-bottom: none;
     box-shadow: none;
-    transition: max-height 0.32s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.32s ease;
+    transition: max-height 0.28s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.28s ease, box-shadow 0.28s ease;
   }
 
   .navbar.navbar--abierto {
-    max-height: calc(100vh - var(--header-height, 58px));
+    max-height: calc(100vh - var(--menu-top, 58px));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    visibility: visible;
+    pointer-events: auto;
+    border-bottom: 3px solid #f0a500;
     box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  /* === VARIANTE 2: HAMBURGUESA FLOTANTE SIN FRANJA AZUL === */
+  body.nav-flotante .header {
+    padding-left: 74px;
+  }
+
+  body.nav-flotante .btn-menu-hamburguesa--flotante {
+    display: inline-flex;
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 120;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 10px;
+    background-color: rgba(18, 59, 112, 0.95);
+    border: 1.5px solid #f0a500;
+    box-shadow: 0 4px 14px rgba(8, 26, 51, 0.38);
+  }
+
+  body.nav-flotante .navbar {
+    top: 68px;
+    left: 12px;
+    width: min(290px, calc(100vw - 24px));
+    border-radius: 8px;
+  }
+
+  body.nav-flotante .navbar.navbar--abierto {
+    max-height: calc(100vh - 82px);
+    border: 1px solid rgba(240, 165, 0, 0.65);
+    border-bottom: 3px solid #f0a500;
   }
 
   .navbar a {
@@ -606,6 +714,11 @@ a:hover {
   .header h1 {
     font-size: 1.05rem;
     letter-spacing: 0;
+  }
+
+  .header__servicio {
+    font-size: 0.74rem;
+    padding: 3px 9px;
   }
 
   .header p {

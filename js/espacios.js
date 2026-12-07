@@ -58,12 +58,38 @@ const VistaEspacios = {
       .replace(/>/g, '&gt;');
   },
 
+  obtenerClaseGrupoChips(tipo) {
+    if (tipo === 'oficina' || tipo === 'servicio') {
+      return 'espacios-chips espacios-chips--destacados';
+    }
+    return 'espacios-chips espacios-chips--ambientes';
+  },
+
+  obtenerResumenNivel(nivel) {
+    const totalEspacios = Array.isArray(nivel.grupos)
+      ? nivel.grupos.reduce((acc, g) => acc + (Array.isArray(g.items) ? g.items.length : 0), 0)
+      : 0;
+    const totalFotos = Array.isArray(nivel.imagenes) ? nivel.imagenes.length : 0;
+    const partes = [];
+    if (totalEspacios > 0) partes.push(`${totalEspacios} espacios`);
+    if (totalFotos > 0) partes.push(`${totalFotos} ${totalFotos === 1 ? 'foto' : 'fotos'}`);
+    return partes.join(' · ');
+  },
+
   renderizar(niveles) {
     if (!this.contenedor || !niveles.length) return;
 
     this.contenedor.innerHTML = niveles.map((nivel, nivelIndex) => `
       <details class="dropdown-nivel" name="piso-acordeon"${nivel.abierto ? ' open' : ''}>
-        <summary>${nivel.nivel}</summary>
+        <summary>
+          <span class="dropdown-nivel__titulo">${nivel.nivel}</span>
+          <span class="dropdown-nivel__meta">
+            <span class="dropdown-nivel__conteo">${this.obtenerResumenNivel(nivel)}</span>
+            <svg class="dropdown-nivel__flecha" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </span>
+        </summary>
         <div class="dropdown-nivel__contenido">
           ${nivel.grupos.map(grupo => this.renderizarGrupo(grupo)).join('')}
           ${this.renderizarGaleria(nivel, nivelIndex)}
@@ -77,18 +103,24 @@ const VistaEspacios = {
 
   renderizarGrupo(grupo) {
     const clase = this.obtenerClaseChip(grupo.tipo);
+    const claseGrupo = this.obtenerClaseGrupoChips(grupo.tipo);
+    const esDestacado = grupo.tipo === 'oficina' || grupo.tipo === 'servicio';
+
     const chipsHtml = grupo.items.map(rawItem => {
       const item = ModeloEspacios.normalizarItem(rawItem, grupo.descripcionComun);
       const tooltipAttr = item.descripcion
         ? ` data-tooltip="${this.escaparAtributo(item.descripcion)}"`
         : '';
-      return `<button type="button" class="${clase}"${tooltipAttr}>${item.nombre}</button>`;
+      const indicadorHtml = esDestacado
+        ? `<span class="espacio-chip__info" aria-hidden="true">i</span>`
+        : '';
+      return `<button type="button" class="${clase}"${tooltipAttr}><span class="espacio-chip__texto">${item.nombre}</span>${indicadorHtml}</button>`;
     }).join('');
 
     return `
       <div class="nivel-grupo">
         <strong class="nivel-grupo__titulo">${grupo.titulo}</strong>
-        <div class="espacios-chips">${chipsHtml}</div>
+        <div class="${claseGrupo}">${chipsHtml}</div>
       </div>
     `;
   },
@@ -150,10 +182,7 @@ const VistaEspacios = {
     const separacion = 10;
 
     // Respetar altura de la barra fija superior para no solapar
-    const header = document.querySelector('.header');
-    const navbar = document.getElementById('top-navbar');
-    const limiteSuperior = (header ? header.offsetHeight : 0) +
-      (window.innerWidth > 768 && navbar ? navbar.offsetHeight : 0) + 8;
+    const limiteSuperior = (typeof Navegacion !== 'undefined' ? Navegacion.obtenerAlturaBarraFija() : 0) + 8;
 
     let top = rectChip.top - rectTip.height - separacion;
     let abajo = false;

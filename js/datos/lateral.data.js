@@ -10,7 +10,11 @@
 const DATOS_LATERAL = {
   sobreBlog: {
     titulo: 'Sobre este blog',
-    texto: 'Portal informativo de orientación estudiantil de la <strong>UNESR · Núcleo Palo Verde</strong>. Reúne la ubicación de espacios por nivel, horarios y trámites de oficinas, preguntas frecuentes y accesos a los canales oficiales de la universidad.'
+    texto: 'Portal informativo de orientación estudiantil de la <strong>UNESR · Núcleo Palo Verde</strong>. Reúne la ubicación de espacios por nivel, horarios y trámites de oficinas, preguntas frecuentes y accesos a los canales oficiales de la universidad.',
+    enlaceProyecto: {
+      texto: 'Servicio Comunitario 2026-2 y proceso del blog',
+      url: '#sec-servicio'
+    }
   },
 
   plantillaDocente: {

@@ -20,6 +20,31 @@ const DATOS_OFICINAS = [
       { dia: 'Miércoles', detalle: 'Todo lo referente al sistema S.G.A. (validación de notas y usuarios).' },
       { dia: 'Jueves', detalle: 'Solicitud de autorizaciones para defensa y retiro de la misma.' }
     ],
+    seccionesLista: [
+      {
+        titulo: 'Requisitos para todas las solicitudes de certificaciones',
+        items: [
+          'Copia de la cédula de identidad ampliada.',
+          'Original y copia de depósito bancario o transferencia bancaria.',
+          'Copia simple del título (registrado).',
+          'Planillas de solicitud.',
+          'Planillas de arancel.',
+          'Traer copia de cualquier documento que tengas disponible como soporte de tus calificaciones (por ejemplo, expediente académico, constancias de notas de períodos anteriores o cualquier otro documento que permita verificar tu historial académico).'
+        ]
+      },
+      {
+        titulo: 'Requisitos para la certificación de equivalencia y acreditación',
+        items: [
+          'Copia de la cédula de identidad ampliada.',
+          'Original y copia de depósito bancario o transferencia bancaria.',
+          'Copia simple del título (registrado).',
+          'Planilla de solicitud.',
+          'Planilla de arancel.',
+          'Copia del dictamen de equivalencia o acreditación.'
+        ]
+      }
+    ],
+    datosBancarios: 'Depósito o transferencia a nombre de Ingresos Propios UNESR (RIF: G-20000064-3) · Banco Digital de los Trabajadores (BDT) · Cuenta Corriente N° 0175-0473-81-0080026922.',
     enlaceSistema: {
       texto: 'Ingresar al SGA',
       url: 'https://sga.unesr.edu.ve/#/'
@@ -332,25 +357,40 @@ const DATOS_OFICINAS = [
     id: 6,
     nombre: 'Oficina de Talento Humano',
     piso: 'Piso 3',
-    horario: 'Lunes a Viernes · 8:30 am a 4:00 pm'
+    horario: 'Lunes a Viernes · 8:30 am a 4:00 pm',
+    serviciosAtencion: [
+      'Gestión del personal administrativo, docentes y obreros.',
+      'Elaboración y análisis de datos del personal.',
+      'Registro y control de asistencias.'
+    ]
   },
   {
     id: 7,
     nombre: 'Coordinación de Fisioterapia',
     piso: 'Piso 1',
-    horario: 'Lunes a Viernes · 8:30 am a 3:00 pm'
+    horario: 'Lunes a Viernes · 8:30 am a 3:00 pm',
+    serviciosAtencion: [
+      'Elaboración de la oferta académica de cada trayecto.',
+      'Organización del Programa de Iniciación Universitaria (PIU).',
+      'Contratación de facilitadores.',
+      'Coordinación de los programas y horarios de los facilitadores.'
+    ]
   },
   {
     id: 8,
-    nombre: 'Oficina de Veterinaria',
-    piso: null,
-    horario: 'Pendiente'
+    nombre: 'Coordinación de Veterinaria',
+    piso: 'Piso 2',
+    serviciosAtencion: [
+      'Elaboración de la oferta académica de cada trayecto.',
+      'Organización del Programa de Iniciación Universitaria (PIU).',
+      'Contratación de facilitadores.',
+      'Coordinación de los programas y horarios de los facilitadores.'
+    ]
   },
   {
     id: 9,
     nombre: 'Coordinación de Acreditación',
     piso: 'Piso 3',
-    horario: 'Pendiente',
     ubicacionDetalle: 'Coordinación de Estudios y Experiencias Acreditables · Núcleo Palo Verde (Piso 3)',
     organizacionExpediente: 'En una carpeta marrón, colocar etiqueta que indique: Nombres y Apellidos, Cédula de Identidad, Licenciatura: Carrera y Mención, Período Académico de la solicitud.',
     seccionesLista: [
@@ -393,5 +433,28 @@ const DATOS_OFICINAS = [
       cuenta: 'Banco Digital de los Trabajadores (BDT) · Código bancario: 0175 · C.I.: V-17.492.491 · Teléfono: 0424-7368277',
       nota: 'Los pagos correspondientes a los procedimientos de acreditación y la adquisición de las planillas deberán realizarse mediante pago móvil. Una vez efectuado el pago, se deberá imprimir el comprobante de la transacción y consignarlo en la oficina de Administración, ubicada en el piso 1 del Núcleo Palo Verde.'
     }
+  },
+  {
+    id: 10,
+    nombre: 'Dirección de Deportes',
+    piso: 'Piso 5',
+    ubicacionDetalle: 'Dirección Nacional de Deportes · UNESR (Piso 5, Núcleo Palo Verde)',
+    serviciosAtencion: [
+      'Coordinar las actividades, políticas y programas deportivos en todos los núcleos de la UNESR a nivel nacional.',
+      'Articular la participación de las selecciones universitarias en competencias regionales, nacionales e interinstitucionales.',
+      'Promover el deporte formativo, recreativo y de alto rendimiento, así como el vínculo con entes deportivos.'
+    ]
+  },
+  {
+    id: 11,
+    nombre: 'Coordinación de Deportes',
+    piso: 'Piso 5',
+    ubicacionDetalle: 'Coordinación de Deportes · Núcleo Palo Verde (Piso 5)',
+    serviciosAtencion: [
+      'Planificar y programar las actividades deportivas, recreativas y torneos internos dentro del núcleo.',
+      'Gestionar las inscripciones de participantes en las disciplinas y actividades deportivas del núcleo.',
+      'Captar e incorporar a participantes con habilidades deportivas en las selecciones representativas del núcleo.',
+      'Velar por el resguardo, uso adecuado y control de los implementos y espacios deportivos del núcleo.'
+    ]
   }
 ];

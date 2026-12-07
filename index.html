@@ -4,31 +4,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blog UNESR - Núcleo Palo Verde (Prototipo)</title>
-  <meta name="description" content="Ejemplo de prototipo informativo para el Núcleo Palo Verde de la UNESR.">
+  <title>Blog UNESR - Núcleo Palo Verde</title>
+  <meta name="description" content="Portal informativo oficial de orientación estudiantil para el Núcleo Palo Verde de la UNESR.">
   <link rel="stylesheet" href="css/global.css">
-  <link rel="stylesheet" href="css/cartelera.css">
+  <link rel="stylesheet" href="css/inicio.css">
   <link rel="stylesheet" href="css/espacios.css">
   <link rel="stylesheet" href="css/oficinas.css">
   <link rel="stylesheet" href="css/faq.css">
+  <link rel="stylesheet" href="css/proyecto.css">
 </head>
 
 <body>
 
   <header class="header">
     <div class="header__brand">
-      <img src="assets/logo_unesr.png" alt="Logo UNESR" class="logo-img">
+      <img src="assets/logo_unesr.webp" alt="Logo UNESR" class="logo-img">
       <div class="header__titulos">
-        <h1>UNESR - Núcleo Palo Verde</h1>
+        <div class="header__fila-titulo">
+          <h1>UNESR - Núcleo Palo Verde</h1>
+          <span class="header__servicio">Servicio Comunitario</span>
+        </div>
         <p>Universidad Nacional Experimental Simón Rodríguez · Caracas</p>
       </div>
     </div>
-    <button class="btn-menu-hamburguesa" id="btn-menu-hamburguesa" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="top-navbar">
-      <span class="hamburguesa-linea"></span>
-      <span class="hamburguesa-linea"></span>
-      <span class="hamburguesa-linea"></span>
-    </button>
   </header>
+
+  <div class="barra-menu-movil" id="barra-menu-movil">
+    <button class="btn-menu-hamburguesa" id="btn-menu-hamburguesa" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="top-navbar">
+      <span class="hamburguesa-icono" aria-hidden="true">
+        <span class="hamburguesa-linea"></span>
+        <span class="hamburguesa-linea"></span>
+        <span class="hamburguesa-linea"></span>
+      </span>
+      <span class="hamburguesa-texto">Menú</span>
+    </button>
+  </div>
 
   <div class="banner-hero">
     <div class="banner-hero__contenedor">
@@ -42,39 +52,25 @@
         </ul>
       </div>
       <div class="banner-hero__figura">
-        <img class="banner-hero__cutout" src="assets/simon_rodriguez_2.png" alt="Don Simón Rodríguez (1769 - 1854)">
+        <img class="banner-hero__cutout" src="assets/simon_rodriguez_2.webp" alt="Don Simón Rodríguez (1769 - 1854)">
         <span class="banner-hero__pie-figura">Don Simón Rodríguez (1769 - 1854)</span>
       </div>
     </div>
   </div>
 
   <nav class="navbar" id="top-navbar">
-    <a href="#" class="activo" data-seccion="cartelera">Cartelera</a>
+    <a href="#" class="activo" data-seccion="inicio">Inicio</a>
     <a href="#" data-seccion="espacios">Espacios del Núcleo</a>
     <a href="#" data-seccion="oficinas">Oficinas y Horarios</a>
     <a href="#" data-seccion="faq">Preguntas Frecuentes</a>
+    <a href="#" data-seccion="servicio">Servicio Comunitario</a>
   </nav>
 
   <div class="contenedor">
     <main class="col-principal">
 
-      <!-- 1. CARTELERA -->
-      <section id="sec-cartelera" class="seccion-modulo">
-        <h2 class="modulo-titulo">Cartelera Informativa</h2>
-        <p class="modulo-desc">Demostración con elementos compactos de cómo se visualizan los comunicados del núcleo.</p>
-        <div id="lista-articulos" class="articulos-grid"></div>
-        <div id="panel-detalle" class="oculto">
-          <div id="detalle-contenido"></div>
-        </div>
-
-        <!-- Visor de imagen completa (Lightbox) -->
-        <div id="modal-visor-imagen" class="modal-overlay oculto" role="dialog" aria-modal="true" aria-label="Visor de imagen completa">
-          <div class="visor-imagen-wrap">
-            <button id="btn-cerrar-visor" class="btn-cerrar-visor" aria-label="Cerrar imagen">&times;</button>
-            <img id="img-ampliada" src="" alt="Aviso en tamaño completo" class="visor-imagen-img">
-          </div>
-        </div>
-      </section>
+      <!-- 1. INICIO (renderizado desde js/datos/inicio.data.js) -->
+      <section id="sec-inicio" class="seccion-modulo"></section>
 
       <!-- 2. ESPACIOS (renderizado desde js/datos/espacios.data.js) -->
       <section id="sec-espacios" class="seccion-modulo oculto">
@@ -83,25 +79,34 @@
         <div id="lista-niveles" class="lista-niveles"></div>
       </section>
 
-      <!-- 3. OFICINAS -->
+      <!-- 3. OFICINAS (renderizado desde js/datos/oficinas.data.js) -->
       <section id="sec-oficinas" class="seccion-modulo oculto">
         <h2 class="modulo-titulo">Oficinas y Horarios de Atención</h2>
         <p class="modulo-desc">Horarios oficiales de atención al público y ubicación de las dependencias del núcleo.</p>
 
-        <!-- Vista 1: Rejilla de oficinas -->
         <div id="lista-oficinas" class="oficinas-grid"></div>
-
-        <!-- Vista 2: Panel de detalle individual de la oficina seleccionada -->
         <div id="panel-detalle-oficina" class="oculto">
           <div id="detalle-oficina-contenido"></div>
         </div>
       </section>
 
-      <!-- 4. FAQ -->
+      <!-- 4. FAQ (renderizado desde js/datos/faq.data.js) -->
       <section id="sec-faq" class="seccion-modulo oculto">
         <h2 class="modulo-titulo">Preguntas Frecuentes (FAQ)</h2>
-        <p class="modulo-desc">4 preguntas clave del levantamiento de información con respuestas de muestra en texto Lorem Ipsum.</p>
+        <p class="modulo-desc">Consultas frecuentes organizadas en 10 categorías temáticas sobre inscripciones, trámites, oficinas y vida universitaria en el núcleo.</p>
         <div id="contenedor-faq"></div>
+      </section>
+
+      <!-- 5. SERVICIO COMUNITARIO (renderizado desde js/datos/proyecto.data.js) -->
+      <section id="sec-servicio" class="seccion-modulo oculto" aria-labelledby="titulo-modulo-proyecto">
+        <h2 id="titulo-modulo-proyecto" class="modulo-titulo">Servicio Comunitario 2026-2</h2>
+        <p class="modulo-desc">Crónica resumida de nuestra experiencia en el Núcleo Palo Verde y el desarrollo transversal del blog.</p>
+
+        <div class="narrativa-cuerpo">
+          <div id="proyecto-intro"></div>
+          <div id="proyecto-bloques" class="narrativa-bloques"></div>
+          <div id="proyecto-cierre" class="narrativa-cierre"></div>
+        </div>
       </section>
 
     </main>
@@ -118,18 +123,20 @@
         <div class="box-titulo" id="sidebar-docentes-titulo">Profesores del Núcleo</div>
         <div class="box-cuerpo" id="sidebar-docentes-cuerpo"></div>
       </div>
+
       <div class="sidebar-box">
         <div class="box-titulo">Puntos de Información</div>
         <div class="box-cuerpo">
           <ul class="lista-puntos">
-            <li><a href="#" class="activo" data-seccion="cartelera">Cartelera</a></li>
+            <li><a href="#" class="activo" data-seccion="inicio">Inicio</a></li>
             <li><a href="#" data-seccion="espacios">Espacios del Núcleo</a></li>
             <li><a href="#" data-seccion="oficinas">Oficinas y Horarios</a></li>
             <li><a href="#" data-seccion="faq">Preguntas Frecuentes</a></li>
+            <li><a href="#" data-seccion="servicio">Servicio Comunitario</a></li>
           </ul>
         </div>
       </div>
-      <!-- 1. Redes Sociales y Canales Oficiales -->
+
       <div class="sidebar-box">
         <div class="box-titulo">Redes Sociales y Canales Oficiales</div>
         <div class="box-cuerpo">
@@ -137,7 +144,6 @@
         </div>
       </div>
 
-      <!-- 2. Enlaces de Interés -->
       <div class="sidebar-box">
         <div class="box-titulo">Enlaces de Interés</div>
         <div class="box-cuerpo">
@@ -153,16 +159,19 @@
   </footer>
 
   <!-- Datos editables por sección -->
+  <script src="js/datos/inicio.data.js"></script>
   <script src="js/datos/espacios.data.js"></script>
   <script src="js/datos/oficinas.data.js"></script>
   <script src="js/datos/faq.data.js"></script>
+  <script src="js/datos/proyecto.data.js"></script>
   <script src="js/datos/lateral.data.js"></script>
 
   <!-- Módulos MVC -->
-  <script src="js/cartelera.js"></script>
+  <script src="js/inicio.js"></script>
   <script src="js/espacios.js"></script>
   <script src="js/oficinas.js"></script>
   <script src="js/faq.js"></script>
+  <script src="js/proyecto.js"></script>
   <script src="js/lateral.js"></script>
   <script src="js/navegacion.js"></script>
 </body>

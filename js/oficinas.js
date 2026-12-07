@@ -41,6 +41,7 @@ const VistaOficinas = {
 
     listaOficinas.innerHTML = oficinas.map(oficina => {
       const tienePiso = Boolean(oficina.piso);
+      const tieneHorario = Boolean(oficina.horario && oficina.horario.trim());
 
       return `
         <article class="oficina-card" data-id="${oficina.id}">
@@ -48,12 +49,13 @@ const VistaOficinas = {
             <h3 class="oficina-card__nombre">${oficina.nombre}</h3>
             ${tienePiso ? `<span class="badge-piso">${oficina.piso}</span>` : ''}
           </div>
+          ${tieneHorario ? `
           <div class="oficina-card__cuerpo">
             <div class="oficina-card__horario-linea">
               <span class="oficina-card__horario-label">Horario:</span>
               <span class="oficina-card__horario-valor">${oficina.horario}</span>
             </div>
-          </div>
+          </div>` : ''}
           <div class="oficina-card__footer">
             <button type="button" class="btn-oficina-accion" data-id="${oficina.id}">
               Consultar información &rarr;
@@ -390,10 +392,11 @@ const VistaOficinas = {
             <h2 class="oficina-detalle__titulo">${oficina.nombre}</h2>
             ${tienePiso ? `<span class="badge-piso-grande">${oficina.piso}</span>` : ''}
           </div>
+          ${oficina.horario && oficina.horario.trim() ? `
           <div class="oficina-detalle__horario-caja">
             <span class="horario-caja__label">Horario de atención general</span>
             <span class="horario-caja__valor">${oficina.horario}</span>
-          </div>
+          </div>` : ''}
         </div>
 
         ${htmlCuerpo ? `
@@ -404,11 +407,8 @@ const VistaOficinas = {
       </div>
     `;
 
-    const header = document.querySelector('.header');
-    const navbar = document.getElementById('top-navbar');
-    const headerAltura = header ? header.offsetHeight : 60;
-    const navbarAltura = (window.innerWidth > 768 && navbar) ? navbar.offsetHeight : 0;
-    const posicionY = panelDetalle.getBoundingClientRect().top + window.pageYOffset - headerAltura - navbarAltura - 12;
+    const barraFijaAltura = typeof Navegacion !== 'undefined' ? Navegacion.obtenerAlturaBarraFija() : 0;
+    const posicionY = panelDetalle.getBoundingClientRect().top + window.pageYOffset - barraFijaAltura - 12;
     window.scrollTo({ top: Math.max(0, posicionY), behavior: 'smooth' });
   }
 };

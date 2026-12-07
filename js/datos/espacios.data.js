@@ -21,11 +21,6 @@
 
 'use strict';
 
-function crearVistaPendiente(nivel, numeroVista) {
-  const texto = encodeURIComponent(`${nivel} · Foto ${numeroVista} (por cargar)`);
-  return `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400"><rect width="640" height="400" fill="%23eef4fb"/><rect x="20" y="20" width="600" height="360" rx="10" fill="none" stroke="%23bad2eb" stroke-width="4" stroke-dasharray="12 8"/><circle cx="320" cy="168" r="34" fill="%23d5e5f7"/><path d="M298 180l16-18 12 13 18-22 22 27z" fill="%23123b70"/><text x="320" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="%23123b70">${texto}</text></svg>`;
-}
-
 const DESCRIPCION_SALON_COMUN = 'Aula de clases destinada a las actividades académicas del nivel.';
 
 const DATOS_ESPACIOS = [
@@ -33,10 +28,10 @@ const DATOS_ESPACIOS = [
     nivel: 'Piso 5',
     abierto: true,
     imagenes: [
-      { src: 'assets/espacios/piso-5/gimnasio-tatami.jpg', titulo: 'Gimnasio y área de colchonetas' },
-      { src: 'assets/espacios/piso-5/terraza-entrenamiento.jpg', titulo: 'Terraza deportiva del Piso 5' },
-      { src: 'assets/espacios/piso-5/pasillo-cartelera.jpg', titulo: 'Pasillo y cartelera informativa' },
-      { src: 'assets/espacios/piso-5/oficinas-piso-5.jpg', titulo: 'Acceso a oficinas y dependencias' }
+      { src: 'assets/espacios/piso-5/gimnasio-tatami.webp', titulo: 'Gimnasio y área de colchonetas' },
+      { src: 'assets/espacios/piso-5/terraza-entrenamiento.webp', titulo: 'Terraza deportiva del Piso 5' },
+      { src: 'assets/espacios/piso-5/pasillo-cartelera.webp', titulo: 'Coordinación de Deportes y Dirección de Deportes' },
+      { src: 'assets/espacios/piso-5/oficinas-piso-5.webp', titulo: 'Acceso a oficinas y dependencias' }
     ],
     grupos: [
       {
@@ -44,8 +39,12 @@ const DATOS_ESPACIOS = [
         tipo: 'oficina',
         items: [
           {
+            nombre: 'Coordinación de Deportes',
+            descripcion: 'Gestión y coordinación de disciplinas deportivas del núcleo.'
+          },
+          {
             nombre: 'Dirección de Deportes',
-            descripcion: 'Coordinación y atención de actividades deportivas del núcleo.'
+            descripcion: 'Dirección y atención de actividades deportivas del núcleo.'
           },
           {
             nombre: 'Oficina de Servicio Comunitario',
@@ -69,8 +68,8 @@ const DATOS_ESPACIOS = [
     nivel: 'Piso 4',
     abierto: false,
     imagenes: [
-      { src: crearVistaPendiente('Piso 4', 1), titulo: 'Pasillo de ambientes Piso 4' },
-      { src: crearVistaPendiente('Piso 4', 2), titulo: 'Salones del Piso 4' }
+      { src: 'assets/espacios/piso-4/piso4a.webp', titulo: 'Pasillo de ambientes del Piso 4' },
+      { src: 'assets/espacios/piso-4/piso4b.webp', titulo: 'Salones y murales del Piso 4' }
     ],
     grupos: [
       {
@@ -89,9 +88,10 @@ const DATOS_ESPACIOS = [
     nivel: 'Piso 3',
     abierto: false,
     imagenes: [
-      { src: crearVistaPendiente('Piso 3', 1), titulo: 'Área de coordinaciones Piso 3' },
-      { src: crearVistaPendiente('Piso 3', 2), titulo: 'Pasillo de ambientes Piso 3' },
-      { src: crearVistaPendiente('Piso 3', 3), titulo: 'Servicios y atención estudiantil' }
+      { src: 'assets/espacios/piso-3/piso3a.webp', titulo: 'Piso 3' },
+      { src: 'assets/espacios/piso-3/piso3b.webp', titulo: 'Oficina de Talento Humano' },
+      { src: 'assets/espacios/piso-3/piso3c.webp', titulo: 'Ambientes del Piso 3' },
+      { src: 'assets/espacios/piso-3/piso3d.webp', titulo: 'Pasillo de coordinaciones y oficinas del Piso 3' }
     ],
     grupos: [
       {
@@ -149,14 +149,19 @@ const DATOS_ESPACIOS = [
     nivel: 'Piso 2',
     abierto: false,
     imagenes: [
-      { src: crearVistaPendiente('Piso 2', 1), titulo: 'Pasillo de ambientes Piso 2' },
-      { src: crearVistaPendiente('Piso 2', 2), titulo: 'Área de laboratorio y salones' }
+      { src: 'assets/espacios/piso-2/piso2a.webp', titulo: 'Pasillo principal hacia los ambientes del Piso 2' },
+      { src: 'assets/espacios/piso-2/piso2b.webp', titulo: 'Pasillo hacia el Laboratorio de Veterinaria y salones' },
+      { src: 'assets/espacios/piso-2/piso2c.webp', titulo: 'Baños del Piso 2' }
     ],
     grupos: [
       {
-        titulo: 'Laboratorios:',
+        titulo: 'Coordinación y laboratorios:',
         tipo: 'oficina',
         items: [
+          {
+            nombre: 'Coordinación de Veterinaria',
+            descripcion: 'Atención y coordinación académica de Medicina Veterinaria.'
+          },
           {
             nombre: 'Laboratorio de Veterinaria',
             descripcion: 'Espacio práctico para actividades de Medicina Veterinaria.'
@@ -173,6 +178,16 @@ const DATOS_ESPACIOS = [
           'Ambiente P2 10', 'Ambiente P2 11', 'Ambiente P2 12', 'Ambiente P2 13',
           'Ambiente P2 14', 'Ambiente P2 15'
         ]
+      },
+      {
+        titulo: 'Servicios:',
+        tipo: 'servicio',
+        items: [
+          {
+            nombre: 'Baños',
+            descripcion: 'Servicios sanitarios disponibles en este nivel.'
+          }
+        ]
       }
     ]
   },
@@ -180,10 +195,26 @@ const DATOS_ESPACIOS = [
     nivel: 'Piso 1',
     abierto: false,
     imagenes: [
-      { src: crearVistaPendiente('Piso 1', 1), titulo: 'Pasillo principal Piso 1' },
-      { src: crearVistaPendiente('Piso 1', 2), titulo: 'Área de ambientes satelitales' }
+      { src: 'assets/espacios/piso-1/piso1a.webp', titulo: 'Área de copiado y acceso a ambientes Piso 1' },
+      { src: 'assets/espacios/piso-1/piso1b.webp', titulo: 'Acceso principal Piso 1' },
+      { src: 'assets/espacios/piso-1/piso1c.webp', titulo: 'Pasillo Piso 1 y Oficina de Administración' },
+      { src: 'assets/espacios/piso-1/piso1d.webp', titulo: 'Baños del Piso 1' }
     ],
     grupos: [
+      {
+        titulo: 'Oficinas y coordinaciones:',
+        tipo: 'oficina',
+        items: [
+          {
+            nombre: 'Coordinación de Fisioterapia',
+            descripcion: 'Atención y coordinación académica del programa de Fisioterapia.'
+          },
+          {
+            nombre: 'Oficina de Administración',
+            descripcion: 'Pago y validación de aranceles, venta de formatos y trámites administrativos.'
+          }
+        ]
+      },
       {
         titulo: 'Ambientes:',
         tipo: 'normal',
@@ -215,8 +246,10 @@ const DATOS_ESPACIOS = [
     nivel: 'Planta Baja',
     abierto: false,
     imagenes: [
-      { src: crearVistaPendiente('Planta Baja', 1), titulo: 'Acceso y área de comedores' },
-      { src: crearVistaPendiente('Planta Baja', 2), titulo: 'Zona de servicios estudiantiles' }
+      { src: 'assets/espacios/planta-baja/pb1.webp', titulo: 'Entrada principal del Núcleo Palo Verde' },
+      { src: 'assets/espacios/planta-baja/pb2.webp', titulo: 'Centro de Copiado Copy Urbina' },
+      { src: 'assets/espacios/planta-baja/pb3.webp', titulo: 'Comedor interno' },
+      { src: 'assets/espacios/planta-baja/pb4.webp', titulo: 'Arepera Venezuela - Comedor externo' }
     ],
     grupos: [
       {
@@ -243,8 +276,7 @@ const DATOS_ESPACIOS = [
     nivel: 'Zona Exterior',
     abierto: false,
     imagenes: [
-      { src: crearVistaPendiente('Zona Exterior', 1), titulo: 'Cancha deportiva del núcleo' },
-      { src: crearVistaPendiente('Zona Exterior', 2), titulo: 'Áreas verdes exteriores' }
+      { src: 'assets/espacios/zona-exterior/exta.webp', titulo: 'Áreas verdes exteriores' }
     ],
     grupos: [
       {

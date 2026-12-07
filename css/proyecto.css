@@ -1,0 +1,282 @@
+/* ==========================================================================
+   Blog UNESR - Núcleo Palo Verde
+   Estilos del Módulo: Servicio Comunitario (Párrafos e imágenes simples)
+   ========================================================================== */
+
+.narrativa-cuerpo {
+  background: #ffffff;
+  border: 1px solid #d5dfeb;
+  border-radius: 6px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.narrativa-bloques {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.narrativa-capitulo {
+  padding-top: 18px;
+  border-top: 1px solid #e2ecf5;
+}
+
+.narrativa-subtitulo {
+  font-size: 1.05rem;
+  color: #123b70;
+  margin-bottom: 10px;
+  line-height: 1.35;
+}
+
+.narrativa-parrafo {
+  font-size: 0.91rem;
+  color: #2b333e;
+  line-height: 1.65;
+  margin-bottom: 10px;
+}
+
+.narrativa-parrafo:last-child {
+  margin-bottom: 0;
+}
+
+.narrativa-cierre {
+  padding-top: 16px;
+  border-top: 1px solid #e2ecf5;
+}
+
+/* === CUADRÍCULA COMPACTA DE MINIATURAS === */
+.narrativa-galeria {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 10px;
+}
+
+.galeria-foto {
+  background: #ffffff;
+  border: 1px solid #d5dfeb;
+  border-radius: 5px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.galeria-foto:hover {
+  border-color: #123b70;
+  box-shadow: 0 3px 10px rgba(18, 59, 112, 0.14);
+}
+
+.galeria-foto__btn {
+  border: none;
+  background: #eef4fb;
+  padding: 5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 140px;
+}
+
+.galeria-foto__btn:focus-visible {
+  outline: 2px solid #f0a500;
+  outline-offset: 1px;
+}
+
+.galeria-foto__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.galeria-foto__pie {
+  padding: 8px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #0d2c54;
+  background-color: #f1f6fc;
+  border-top: 2px solid #c5daf0;
+  line-height: 1.35;
+  flex: 1;
+}
+
+/* === VISOR DE IMÁGENES (LIGHTBOX IGUAL A ESPACIOS) === */
+#modal-visor-proyecto.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 26, 51, 0.88);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 16px;
+}
+
+.visor-proyecto-wrap {
+  position: relative;
+  max-width: 92vw;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.visor-proyecto-contenido {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.visor-proyecto-img {
+  max-width: 82vw;
+  max-height: 76vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #ffffff;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  display: block;
+}
+
+.btn-cerrar-visor-proyecto {
+  position: absolute;
+  top: -38px;
+  right: 0;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 6px;
+}
+
+.btn-visor-proyecto-nav {
+  background: rgba(18, 59, 112, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-visor-proyecto-nav:hover {
+  background: #123b70;
+  border-color: #f0a500;
+}
+
+.visor-proyecto-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  padding: 9px 14px;
+  background: rgba(13, 44, 84, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 0.94rem;
+}
+
+.visor-proyecto-titulo {
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.visor-proyecto-contador {
+  font-size: 0.84rem;
+  color: #ffd166;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* === TABLA DE CERTIFICADOS === */
+.narrativa-tabla-envoltura {
+  margin-top: 14px;
+  overflow-x: auto;
+}
+
+.narrativa-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  background: #ffffff;
+  border: 1px solid #d5dfeb;
+}
+
+.narrativa-tabla th,
+.narrativa-tabla td {
+  padding: 9px 12px;
+  text-align: left;
+  border-bottom: 1px solid #e2ecf5;
+}
+
+.narrativa-tabla th {
+  background: #123b70;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.narrativa-tabla tr:nth-child(even) td {
+  background: #f8fafc;
+}
+
+@media (max-width: 600px) {
+  .visor-proyecto-img {
+    max-width: 92vw;
+    max-height: 70vh;
+  }
+
+  .btn-cerrar-visor-proyecto {
+    top: -36px;
+    right: 0;
+  }
+
+  .btn-visor-proyecto-nav {
+    position: absolute;
+    bottom: 12px;
+    z-index: 2;
+    width: 36px;
+    height: 36px;
+  }
+
+  .btn-visor-proyecto-nav--prev {
+    left: 10px;
+  }
+
+  .btn-visor-proyecto-nav--next {
+    right: 10px;
+  }
+}
+
+@media (max-width: 540px) {
+  .narrativa-cuerpo {
+    padding: 14px;
+  }
+
+  .narrativa-galeria {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .galeria-foto__btn {
+    height: 115px;
+  }
+}

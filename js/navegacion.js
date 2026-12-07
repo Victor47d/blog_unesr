@@ -6,47 +6,55 @@
 'use strict';
 
 const Navegacion = {
-  seccionActual: 'cartelera',
+  seccionActual: 'inicio',
   menuAbierto: false,
   elementos: {
-    header: null,
+    barraMovil: null,
     btnHamburguesa: null,
     navbar: null
   },
 
   iniciar() {
-    this.elementos.header = document.querySelector('.header');
+    this.elementos.barraMovil = document.getElementById('barra-menu-movil');
     this.elementos.btnHamburguesa = document.getElementById('btn-menu-hamburguesa');
     this.elementos.navbar = document.getElementById('top-navbar');
 
     this.detectarSeccionInicial();
-    this.actualizarAlturaHeader();
+    this.aplicarSeccionDeUrl();
+    this.actualizarPosicionMenuMovil();
     this.vincularEventos();
+  },
+
+  aplicarSeccionDeUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const seccionUrl = params.get('sec');
+    if (seccionUrl && seccionUrl !== this.seccionActual && document.getElementById(`sec-${seccionUrl}`)) {
+      this.irA(seccionUrl);
+    }
   },
 
   detectarSeccionInicial() {
     const enlaceActivo = document.querySelector('[data-seccion].activo');
     if (enlaceActivo && enlaceActivo.dataset.seccion) {
       this.seccionActual = enlaceActivo.dataset.seccion;
-      return;
-    }
-
-    if (!document.getElementById('sec-cartelera') && document.getElementById('sec-inicio')) {
-      this.seccionActual = 'inicio';
     }
   },
 
-  actualizarAlturaHeader() {
-    if (this.elementos.header) {
-      const altura = this.elementos.header.offsetHeight;
-      document.documentElement.style.setProperty('--header-height', `${altura}px`);
-    }
+  actualizarPosicionMenuMovil() {
+    if (!this.elementos.barraMovil) return;
+    const rect = this.elementos.barraMovil.getBoundingClientRect();
+    const menuTop = Math.max(0, Math.round(rect.bottom));
+    document.documentElement.style.setProperty('--menu-top', `${menuTop}px`);
   },
 
   obtenerAlturaBarraFija() {
-    const headerAltura = this.elementos.header ? this.elementos.header.offsetHeight : 60;
-    const navbarAltura = (window.innerWidth > 768 && this.elementos.navbar) ? this.elementos.navbar.offsetHeight : 0;
-    return headerAltura + navbarAltura;
+    if (window.innerWidth > 768) {
+      return this.elementos.navbar ? this.elementos.navbar.offsetHeight : 0;
+    }
+    if (document.body.classList.contains('nav-flotante')) {
+      return 64;
+    }
+    return this.elementos.barraMovil ? this.elementos.barraMovil.offsetHeight : 0;
   },
 
   vincularEventos() {
@@ -84,9 +92,16 @@ const Navegacion = {
       }
     });
 
-    // Ajustar altura del header y cerrar menú si pasa a escritorio
+    // Mantener el desplegable alineado bajo la barra móvil al hacer scroll
+    window.addEventListener('scroll', () => {
+      if (this.menuAbierto && window.innerWidth <= 768) {
+        this.actualizarPosicionMenuMovil();
+      }
+    }, { passive: true });
+
+    // Ajustar posición y cerrar menú si pasa a escritorio
     window.addEventListener('resize', () => {
-      this.actualizarAlturaHeader();
+      this.actualizarPosicionMenuMovil();
       if (window.innerWidth > 768 && this.menuAbierto) {
         this.cerrarMenu();
       }
@@ -102,6 +117,7 @@ const Navegacion = {
   },
 
   abrirMenu() {
+    this.actualizarPosicionMenuMovil();
     this.menuAbierto = true;
     if (this.elementos.navbar) {
       this.elementos.navbar.classList.add('navbar--abierto');
@@ -136,14 +152,6 @@ const Navegacion = {
     document.querySelectorAll('[data-seccion]').forEach(el => {
       el.classList.toggle('activo', el.dataset.seccion === nombreSeccion);
     });
-
-    // Restablecer estado de cartelera si se sale de ella
-    if (this.seccionActual === 'cartelera') {
-      const listaArticulos = document.getElementById('lista-articulos');
-      const panelDetalle = document.getElementById('panel-detalle');
-      if (listaArticulos) listaArticulos.classList.remove('oculto');
-      if (panelDetalle) panelDetalle.classList.add('oculto');
-    }
 
     // Restablecer estado de oficinas si se sale de ella
     if (this.seccionActual === 'oficinas') {

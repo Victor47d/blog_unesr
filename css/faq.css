@@ -1,47 +1,251 @@
 /* ==========================================================================
    Blog UNESR - Núcleo Palo Verde
-   Sección: Preguntas Frecuentes (FAQ)
+   Sección: Preguntas Frecuentes (FAQ) por Categorías
    ========================================================================== */
 
-.faq-item {
+.faq-lista-categorias {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.faq-categoria {
   background: #ffffff;
   border: 1px solid #d5dfeb;
+  border-radius: 5px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.faq-categoria__cabecera {
+  padding: 13px 16px;
+  background-color: #ffffff;
+  color: #123b70;
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   border-radius: 4px;
-  margin-bottom: 10px;
-  overflow: hidden;
+  transition: background-color 0.15s ease;
+}
+
+.faq-categoria__cabecera::-webkit-details-marker {
+  display: none;
+}
+
+.faq-categoria__cabecera:hover {
+  background-color: #f4f8fd;
+}
+
+.faq-categoria[open] > .faq-categoria__cabecera {
+  background-color: #eaf2fb;
+  border-bottom: 1px solid #d5dfeb;
+  border-radius: 4px 4px 0 0;
+}
+
+.faq-categoria__titulo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.faq-categoria__numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background-color: #123b70;
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.faq-categoria__titulo {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #123b70;
+  line-height: 1.3;
+}
+
+.faq-categoria__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.faq-categoria__conteo {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #4f647d;
+  background-color: #ffffff;
+  border: 1px solid #d5dfeb;
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+
+.faq-categoria__flecha {
+  color: #123b70;
+  transition: transform 0.2s ease;
+}
+
+.faq-categoria[open] > .faq-categoria__cabecera .faq-categoria__flecha {
+  transform: rotate(180deg);
+}
+
+.faq-categoria__lista {
+  padding: 12px 14px;
+  background-color: #fafcff;
+  border-radius: 0 0 4px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* === PREGUNTA INDIVIDUAL === */
+.faq-item {
+  background: #ffffff;
+  border: 1px solid #dbe4ef;
+  border-radius: 4px;
 }
 
 .faq-item summary {
-  padding: 12px 16px;
-  font-size: 0.92rem;
-  font-weight: bold;
-  color: #123b70;
+  padding: 11px 14px;
+  font-size: 0.89rem;
+  font-weight: 600;
+  color: #163a6b;
   cursor: pointer;
   background: #ffffff;
   user-select: none;
-  transition: background-color 0.15s;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-radius: 4px;
+  transition: background-color 0.15s ease;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
 }
 
 .faq-item summary:hover {
-  background: #f7fafe;
+  background: #f5f9ff;
+}
+
+.faq-item[open] > summary {
+  background: #f5f9ff;
+  border-bottom: 1px solid #e6eef7;
+  border-radius: 4px 4px 0 0;
+}
+
+.faq-item__pregunta {
+  line-height: 1.35;
+}
+
+.faq-item__signo {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #123b70;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.faq-item[open] > summary .faq-item__signo {
+  transform: rotate(45deg);
 }
 
 .faq-item__respuesta {
-  padding: 0 16px 14px;
-  font-size: 0.88rem;
-  color: #4a5563;
-  line-height: 1.55;
+  padding: 11px 14px 13px;
+  font-size: 0.87rem;
+  color: #364152;
+  line-height: 1.58;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.faq-item__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.faq-accion-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.faq-accion-btn--interno {
+  background-color: #123b70;
+  color: #ffffff;
+  border: 1px solid #123b70;
+}
+
+.faq-accion-btn--interno:hover {
+  background-color: #0d2c54;
+}
+
+.faq-accion-btn--externo {
+  background-color: #eaf2fb;
+  color: #123b70;
+  border: 1px solid #b8d0eb;
+}
+
+.faq-accion-btn--externo:hover {
+  background-color: #dce9f8;
+  text-decoration: none;
 }
 
 @media (max-width: 600px) {
+  .faq-categoria__cabecera {
+    padding: 12px 13px;
+    min-height: 50px;
+  }
+
+  .faq-categoria__titulo {
+    font-size: 0.9rem;
+  }
+
+  .faq-categoria__conteo {
+    font-size: 0.7rem;
+    padding: 2px 7px;
+  }
+
+  .faq-categoria__lista {
+    padding: 10px;
+    gap: 8px;
+  }
+
   .faq-item summary {
-    padding: 12px 14px;
-    font-size: 0.88rem;
+    padding: 11px 12px;
+    font-size: 0.86rem;
   }
 
   .faq-item__respuesta {
-    padding: 0 14px 12px;
+    padding: 10px 12px 12px;
     font-size: 0.84rem;
   }
-}
 
+  .faq-accion-btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 38px;
+  }
+}

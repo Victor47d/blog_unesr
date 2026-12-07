@@ -53,7 +53,16 @@ const VistaLateral = {
     const tituloSobre = document.getElementById('sidebar-sobre-titulo');
     const textoSobre = document.getElementById('sidebar-sobre-texto');
     if (tituloSobre && datos.sobreBlog) tituloSobre.textContent = datos.sobreBlog.titulo;
-    if (textoSobre && datos.sobreBlog) textoSobre.innerHTML = datos.sobreBlog.texto;
+    if (textoSobre && datos.sobreBlog) {
+      let enlaceHtml = '';
+      if (datos.sobreBlog.enlaceProyecto) {
+        const tieneSeccionLocal = Boolean(document.getElementById('sec-servicio'));
+        const attrSeccion = tieneSeccionLocal ? ' data-seccion="servicio"' : '';
+        const href = tieneSeccionLocal ? '#' : datos.sobreBlog.enlaceProyecto.url;
+        enlaceHtml = `<a class="sobre-enlace-proyecto" href="${href}"${attrSeccion}>${datos.sobreBlog.enlaceProyecto.texto}</a>`;
+      }
+      textoSobre.innerHTML = `${datos.sobreBlog.texto}${enlaceHtml}`;
+    }
 
     const tituloDocentes = document.getElementById('sidebar-docentes-titulo');
     const cuerpoDocentes = document.getElementById('sidebar-docentes-cuerpo');

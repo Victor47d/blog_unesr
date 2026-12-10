@@ -135,7 +135,7 @@ const VistaEspacios = {
           ${nivel.imagenes.map((img, imgIndex) => `
             <button type="button" class="espacio-foto-card" data-nivel-index="${nivelIndex}" data-img-index="${imgIndex}" aria-label="Ampliar ${this.escaparAtributo(img.titulo || nivel.nivel)}">
               <div class="espacio-foto-card__marco">
-                <img src="${img.src}" alt="${this.escaparAtributo(img.titulo || nivel.nivel)}" class="espacio-foto-card__img" decoding="async">
+                <img src="${img.src}" alt="${this.escaparAtributo(img.titulo || nivel.nivel)}" class="espacio-foto-card__img" loading="lazy" decoding="async">
                 <span class="espacio-foto-card__zoom" aria-hidden="true">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="15 3 21 3 21 9"></polyline>

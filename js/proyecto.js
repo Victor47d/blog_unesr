@@ -60,7 +60,7 @@ const VistaProyecto = {
       return `
         <figure class="galeria-foto">
           <button type="button" class="galeria-foto__btn" data-visor-indice="${idx}" aria-label="Ampliar: ${this.escaparHtml(img.pie)}">
-            <img class="galeria-foto__img ${claseImg}" src="${this.escaparHtml(img.src)}" alt="${this.escaparHtml(img.pie)}">
+            <img class="galeria-foto__img ${claseImg}" src="${this.escaparHtml(img.src)}" alt="${this.escaparHtml(img.pie)}" loading="lazy">
           </button>
           <figcaption class="galeria-foto__pie">${this.escaparHtml(img.pie)}</figcaption>
         </figure>

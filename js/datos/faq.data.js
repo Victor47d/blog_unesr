@@ -58,7 +58,7 @@ const DATOS_FAQ = [
       {
         pregunta: '¿Dónde reclamar una nota faltante, validar calificaciones o revisar notas pendientes en el SGA?',
         respuesta: 'Todo lo relacionado con reclamos, validación de notas, actualización de calificaciones y casos del sistema <strong>S.G.A.</strong> se atiende de forma presencial en <strong>Control de Estudios (Piso 3) los días miércoles</strong> (9:00 am a 12:30 pm y 1:30 pm a 4:00 pm).',
-        enlaceInterno: { texto: 'Ver cronograma en Oficinas y Horarios', seccion: 'oficinas' }
+        enlaceInterno: { texto: 'Ver cronograma en Oficinas', seccion: 'oficinas' }
       },
       {
         pregunta: '¿Qué hacer si el profesor no asistió o dejó de ir sin entregar nuestras notas?',
@@ -96,7 +96,7 @@ const DATOS_FAQ = [
       {
         pregunta: '¿Dónde consultar los horarios, pisos y días específicos de cada oficina?',
         respuesta: 'Cada dependencia maneja horarios y días específicos según el trámite (por ejemplo, Control de Estudios atiende por día temático de lunes a jueves en el Piso 3; Administración atiende de lunes a viernes en el Piso 1; Servicio Comunitario en el Piso 5 y Veterinaria en el Piso 2).',
-        enlaceInterno: { texto: 'Ir a Oficinas y Horarios', seccion: 'oficinas' }
+        enlaceInterno: { texto: 'Ir a Oficinas', seccion: 'oficinas' }
       },
       {
         pregunta: '¿Los estudiantes regulares pagan aranceles académicos y dónde se validan los pagos?',

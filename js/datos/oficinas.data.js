@@ -380,6 +380,7 @@ const DATOS_OFICINAS = [
     id: 8,
     nombre: 'Coordinación de Veterinaria',
     piso: 'Piso 2',
+    horario: 'Lunes a Viernes · 9:00 am a 3:00 pm',
     serviciosAtencion: [
       'Elaboración de la oferta académica de cada trayecto.',
       'Organización del Programa de Iniciación Universitaria (PIU).',
@@ -391,6 +392,7 @@ const DATOS_OFICINAS = [
     id: 9,
     nombre: 'Coordinación de Acreditación',
     piso: 'Piso 3',
+    horario: 'Lunes a Viernes · 9:00 am a 3:00 pm',
     ubicacionDetalle: 'Coordinación de Estudios y Experiencias Acreditables · Núcleo Palo Verde (Piso 3)',
     organizacionExpediente: 'En una carpeta marrón, colocar etiqueta que indique: Nombres y Apellidos, Cédula de Identidad, Licenciatura: Carrera y Mención, Período Académico de la solicitud.',
     seccionesLista: [
@@ -438,6 +440,7 @@ const DATOS_OFICINAS = [
     id: 10,
     nombre: 'Dirección de Deportes',
     piso: 'Piso 5',
+    horario: 'Lunes a Viernes · 9:00 am a 3:00 pm',
     ubicacionDetalle: 'Dirección Nacional de Deportes · UNESR (Piso 5, Núcleo Palo Verde)',
     serviciosAtencion: [
       'Coordinar las actividades, políticas y programas deportivos en todos los núcleos de la UNESR a nivel nacional.',
@@ -449,6 +452,7 @@ const DATOS_OFICINAS = [
     id: 11,
     nombre: 'Coordinación de Deportes',
     piso: 'Piso 5',
+    horario: 'Lunes a Viernes · 9:00 am a 3:00 pm',
     ubicacionDetalle: 'Coordinación de Deportes · Núcleo Palo Verde (Piso 5)',
     serviciosAtencion: [
       'Planificar y programar las actividades deportivas, recreativas y torneos internos dentro del núcleo.',

@@ -46,11 +46,11 @@ const DATOS_INICIO = {
       id: 'plataforma',
       etiqueta: '¿Para qué sirve?',
       titulo: '¿Para qué sirve esta plataforma?',
-      texto: 'Reúne la información práctica del núcleo en un solo lugar para orientar a los participantes durante su recorrido académico:',
+      texto: 'Encuentra rápido todo lo que necesitas para tus trámites y clases en el Núcleo Palo Verde:',
       puntos: [
-        { titulo: 'Espacios por nivel', detalle: 'Ubicación de ambientes, laboratorios, coordinaciones y servicios.' },
-        { titulo: 'Oficinas y trámites', detalle: 'Horarios de atención, requisitos, aranceles y datos bancarios oficiales.' },
-        { titulo: 'Dudas frecuentes y enlaces', detalle: 'Respuestas clave y acceso directo a los canales oficiales de la universidad.' }
+        { titulo: 'Espacios del Núcleo', detalle: 'Dónde queda cada salón, laboratorio, oficina y servicio.' },
+        { titulo: 'Oficinas', detalle: 'Horarios, requisitos, aranceles y cuentas oficiales.' },
+        { titulo: 'Preguntas Frecuentes y enlaces', detalle: 'Dudas resueltas y acceso directo al SGA y canales oficiales.' }
       ]
     }
   ],

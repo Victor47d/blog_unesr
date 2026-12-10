@@ -161,7 +161,7 @@ const DATOS_FAQ = [
       },
       {
         pregunta: '¿Dónde consultar información sobre los docentes del núcleo?',
-        respuesta: 'En la barra lateral del portal se muestra el total general de facilitadores del núcleo (<strong>109 activos y 29 inactivos</strong>). Dentro del núcleo, los docentes cuentan con el <strong>Cubículo de Profesores en el Piso 3</strong>.',
+        respuesta: 'En la barra lateral del portal se muestra el total general de facilitadores del núcleo (<strong>109 activos y 4 inactivos</strong>). Dentro del núcleo, los docentes cuentan con el <strong>Cubículo de Profesores en el Piso 3</strong>.',
         enlaceInterno: { texto: 'Ver ubicación en Espacios del Núcleo', seccion: 'espacios' }
       }
     ]

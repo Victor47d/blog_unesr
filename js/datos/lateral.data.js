@@ -20,7 +20,7 @@ const DATOS_LATERAL = {
   plantillaDocente: {
     titulo: 'Profesores del Núcleo',
     activos: 109,
-    inactivos: 29
+    inactivos: 4
   },
 
   redesOficiales: [

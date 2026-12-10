@@ -32,7 +32,7 @@ const DATOS_INICIO = {
       id: 'sede',
       etiqueta: 'Núcleo Palo Verde',
       titulo: 'Conoce el Núcleo Palo Verde',
-      texto: 'El Núcleo Palo Verde atiende a la comunidad estudiantil en programas de pregrado, Programas Nacionales de Formación (PNF) y postgrado a través de sus siete niveles de infraestructura (Planta Baja, Pisos 1 al 5 y Zona Exterior).',
+      texto: 'El Núcleo Palo Verde atiende a la comunidad estudiantil en programas de pregrado, Programas Nacionales de Formación (PNF) y postgrado.',
       direccion: 'Calle 1, La Industria, Edificio Acuario, Zona Industrial de Palo Verde, Parroquia Petare, Municipio Sucre, Caracas.',
       ofertaTitulo: 'Ver oferta académica disponible en el núcleo',
       oferta: [

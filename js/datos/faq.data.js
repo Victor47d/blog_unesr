@@ -16,7 +16,7 @@ const DATOS_FAQ = [
     preguntas: [
       {
         pregunta: '¿Cómo es el proceso de nuevo ingreso según la carrera?',
-        respuesta: 'En <strong>Administración y Educación</strong> suelen abrirse alrededor de dos procesos de ingreso al año; si quedan cupos vacantes tras asignar a los postulados por OPSU, pueden optar aspirantes no postulados. En cambio, para las carreras del área de salud (<strong>Medicina Veterinaria y Fisioterapia</strong>), el ingreso es <strong>anual</strong>, exige postulación obligatoria por OPSU y buen promedio académico. Todo bachiller debe registrarse en el sistema OPSU antes de egresar del liceo.'
+        respuesta: 'En <strong>Administración y Educación</strong> suelen abrirse alrededor de dos procesos de ingreso al año; si quedan cupos vacantes tras asignar a los postulados por OPSU, pueden optar aspirantes no postulados. En cambio, para las carreras PNF <strong>Medicina Veterinaria y Fisioterapia</strong>, el ingreso es <strong>anual</strong>, exige postulación obligatoria por OPSU y buen promedio académico. Todo bachiller debe registrarse en el sistema OPSU antes de egresar del liceo.'
       },
       {
         pregunta: '¿Cuándo se realizan los períodos intensivos, cuántas materias permiten y pueden inscribir los de nuevo ingreso?',
